@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CgInstagram } from "react-icons/cg";
 import { FaXTwitter } from "react-icons/fa6";
 import { FiGithub } from "react-icons/fi";
-import { GoMail } from "react-icons/go";
 import { SiLeetcode } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
 import { MdOutlineWidgets } from "react-icons/md";

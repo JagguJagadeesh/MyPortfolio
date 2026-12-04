@@ -19,21 +19,24 @@ import Hero3DCard from "./components/Hero3DCard.jsx";
 
 const navItems = ["Home", "About", "Projects", "Contact"];
 
+const particleData = [...Array(8)].map(() => ({
+  left: Math.random() * 100,
+  top: Math.random() * 100,
+  duration: 3 + Math.random() * 2,
+  delay: Math.random() * 2,
+}));
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useEffect(() => {
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") return false;
     const storedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
-      setIsDark(true);
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
+    return storedTheme === "dark" || (!storedTheme && prefersDark);
+  });
 
   useEffect(() => {
     if (isDark) {
@@ -73,7 +76,7 @@ export default function App() {
   const roles = ['JAGADEESH', 'a Coder', 'a Learner', 'an Explorer'];
 
   return (
-    <div className="font-inter bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white scroll-smooth overflow-x-hidden">
+    <div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white scroll-smooth overflow-x-hidden">
       {/* Navbar */}
       <motion.header
         className="fixed top-0 w-full z-50 shadow-2xl transition-all duration-300"
@@ -267,25 +270,28 @@ export default function App() {
 
         <div className="absolute inset-0 -z-10">
           {/* Floating particles */}
-          {[...Array(8)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -30, 0],
-                opacity: [0.3, 0.8, 0.3],
-              }}
-              transition={{
-                duration: 3 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
+          {[...Array(8)].map((_, i) => {
+            const { left, top, duration, delay } = particleData[i];
+            return (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
+                style={{
+                  left: `${left}%`,
+                  top: `${top}%`,
+                }}
+                animate={{
+                  y: [0, -30, 0],
+                  opacity: [0.3, 0.8, 0.3],
+                }}
+                transition={{
+                  duration,
+                  repeat: Infinity,
+                  delay,
+                }}
+              />
+            );
+          })}
         </div>
 
         {/* Enhanced Content */}
@@ -302,7 +308,7 @@ export default function App() {
             className="mb-8"
           >
             <h1 className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold mb-6 leading-tight">
-              <span className="block mb-2 text-zinc-800 dark:text-zinc-200">HEY, I'M</span>
+              <span className="block mb-2 text-zinc-800 dark:text-zinc-200">HEY,&nbsp;I&#39;M</span>
               <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
                 <Typewriter
                   words={roles}
@@ -400,9 +406,9 @@ export default function App() {
             >
               <div>
                 <p>
-                  I'm Jagadeesh Chakali, a full-stack developer specializing in React and Node.js. I've developed
+                  I&#39;m Jagadeesh Chakali, a full-stack developer specializing in React and Node.js. I&#39;ve developed
                   multiple web applications including FocusMate and StayFinder, and placed 2nd at the GDSC Hackathon
-                  competing against 30+ teams. I'm passionate about creating user-friendly applications and constantly
+                  competing against 30+ teams. I&#39;m passionate about creating user-friendly applications and constantly
                   learning new technologies to stay ahead in the ever-evolving world of web development.
 
                 </p>
