@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b0f14"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#2dd4bf"/>
+  <text x="80" y="150" font-family="Helvetica, Arial, sans-serif" font-size="26" letter-spacing="6" fill="#2dd4bf">BACKEND-FOCUSED SOFTWARE ENGINEER</text>
+  <text x="80" y="270" font-family="Helvetica, Arial, sans-serif" font-size="82" font-weight="700" fill="#e8edf2">Chakali Jagadeesh</text>
+  <text x="80" y="340" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="#93a1b0">APIs · Databases · Deployment</text>
+  <line x1="80" y1="420" x2="1120" y2="420" stroke="#1f2a36" stroke-width="2"/>
+  <text x="80" y="490" font-family="monospace" font-size="26" fill="#93a1b0">Node.js  ·  TypeScript  ·  Express.js  ·  MongoDB  ·  Prisma  ·  React  ·  Next.js</text>
+  <text x="80" y="560" font-family="monospace" font-size="22" fill="#5f6d7c">Kurnool, Andhra Pradesh, India  —  github.com/JagguJagadeesh</text>
+</svg>
