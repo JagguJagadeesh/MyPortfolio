@@ -1,30 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense, lazy } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
-import Contact from "./components/Contact";
-import Projects from "./components/Projects.jsx";
 import Sidebar from "./components/Sidebar";
-import CvBtn from "./components/CvBtn.jsx";
-import { Typewriter } from 'react-simple-typewriter';
-import AboutImage from './assets/aboutImg.png'
 
 import { BsList } from "react-icons/bs";
 import { BiMoon, BiSun } from "react-icons/bi";
 import { FaArrowUp } from "react-icons/fa6";
 
 import ProfilePic from "./assets/jaggu-logo.png";
-import Achievements from "./components/Achivements.jsx";
-import SkillsCarousel from "./components/SkillsCarousel.jsx";
-import Hero3DCard from "./components/Hero3DCard.jsx";
 
 const navItems = ["Home", "About", "Projects", "Contact"];
 
-const particleData = [...Array(8)].map(() => ({
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  duration: 3 + Math.random() * 2,
-  delay: Math.random() * 2,
-}));
+const Hero = lazy(() => import("./components/HeroSection.jsx"));
+const About = lazy(() => import("./components/AboutSection.jsx"));
+const Projects = lazy(() => import("./components/ProjectsSection.jsx"));
+const Skills = lazy(() => import("./components/SkillsSection.jsx"));
+const Achievements = lazy(() => import("./components/AchievementsSection.jsx"));
+const Contact = lazy(() => import("./components/ContactSection.jsx"));
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -72,8 +64,6 @@ export default function App() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [menuOpen]);
-
-  const roles = ['JAGADEESH', 'a Coder', 'a Learner', 'an Explorer'];
 
   return (
     <div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white scroll-smooth overflow-x-hidden">
@@ -262,238 +252,14 @@ export default function App() {
       {/* Enhanced Sidebar */}
       <Sidebar />
 
-      {/* Enhanced Hero Section */}
-      <section
-        id="home"
-        className="relative min-h-screen flex flex-col-reverse lg:flex-row items-center justify-center gap-12 px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:text-left overflow-hidden"
-      >
-
-        <div className="absolute inset-0 -z-10">
-          {/* Floating particles */}
-          {[...Array(8)].map((_, i) => {
-            const { left, top, duration, delay } = particleData[i];
-            return (
-              <motion.div
-                key={i}
-                className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
-                style={{
-                  left: `${left}%`,
-                  top: `${top}%`,
-                }}
-                animate={{
-                  y: [0, -30, 0],
-                  opacity: [0.3, 0.8, 0.3],
-                }}
-                transition={{
-                  duration,
-                  repeat: Infinity,
-                  delay,
-                }}
-              />
-            );
-          })}
-        </div>
-
-        {/* Enhanced Content */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="max-w-2xl z-10"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="mb-8"
-          >
-            <h1 className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold mb-6 leading-tight">
-              <span className="block mb-2 text-zinc-800 dark:text-zinc-200">HEY,&nbsp;I&#39;M</span>
-              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                <Typewriter
-                  words={roles}
-                  loop
-                  cursor
-                  cursorStyle="_"
-                  typeSpeed={120}
-                  deleteSpeed={80}
-                  delaySpeed={2000}
-                />
-              </span>
-            </h1>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-lg sm:text-xl lg:text-2xl mb-10 text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl"
-          >
-            <span className="font-semibold text-violet-600 dark:text-violet-400">MERN Stack Developer</span> and Computer Engineering Student crafting
-            <span className="text-violet-600 dark:text-violet-400 font-semibold"> fast, responsive, and modern </span>
-            web applications that make a difference.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start"
-          >
-            <CvBtn />
-
-          </motion.div>
-
-        </motion.div>
-
-        {/* Enhanced Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4, duration: 1, ease: "easeOut" }}
-          className="relative z-10"
-        >
-          <Hero3DCard />
-        </motion.div>
-      </section>
-
-      {/* Your existing About Section (already enhanced) */}
-      <section id="about" className="py-20 px-6 bg-white dark:bg-zinc-950">
-        <div className="max-w-5xl mx-auto">
-
-          {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="mb-16"
-          >
-            <h2 className="text-5xl font-bold text-zinc-900 dark:text-zinc-100 mb-3">
-              About Me
-            </h2>
-            <div className="w-16 h-1 bg-violet-600 rounded"></div>
-          </motion.div>
-
-          {/* Main Grid */}
-          <div className="grid md:grid-cols-5 gap-12 items-start">
-
-            {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="md:col-span-2"
-            >
-              <div className="relative aspect-square rounded-2xl bg-gradient-to-br from-violet-600 to-violet-700 overflow-hidden">
-                {/* Replace this with your actual image */}
-                <img
-                  src={AboutImage}
-                  alt="Jagadeesh Chakali"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </motion.div>
-
-            {/* Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="md:col-span-3 space-y-6"
-            >
-              <div>
-                <p>
-                  I&#39;m Jagadeesh Chakali, a full-stack developer specializing in React and Node.js. I&#39;ve developed
-                  multiple web applications including FocusMate and StayFinder, and placed 2nd at the GDSC Hackathon
-                  competing against 30+ teams. I&#39;m passionate about creating user-friendly applications and constantly
-                  learning new technologies to stay ahead in the ever-evolving world of web development.
-
-                </p>
-              </div>
-
-              {/* CTA */}
-              <div className="pt-2">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-violet-600 text-white font-semibold rounded-lg hover:bg-violet-700 transition-all hover:scale-105"
-                >
-                  Get In Touch
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Enhanced Projects Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+      <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading...</div>}>
+        <Hero />
+        <About />
         <Projects />
-      </motion.div>
-
-
-      {/* Enhanced Skills Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <SkillsCarousel />
-      </motion.div>
-
-
-      {/* Enhanced Achievements Section */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
+        <Skills />
         <Achievements />
-      </motion.div>
-
-      {/* Enhanced Contact Section */}
-      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 dark:from-zinc-950 relative overflow-hidden">
-
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="mb-16"
-          >
-            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-              Get&nbsp;In <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">Touch</span>
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-violet-600 to-purple-600 mx-auto rounded-full mb-8"></div>
-
-            <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-8">
-              Ready to bring your ideas to life? Let&nbsp;s start a conversation.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <Contact />
-          </motion.div>
-        </div>
-      </section>
+        <Contact />
+      </Suspense>
 
       {/* Enhanced Footer */}
       <Footer />
