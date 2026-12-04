@@ -320,7 +320,7 @@ appropriate, using OmniRoute as an example of exploring alternative AI developme
 ## 8. SEO and Metadata
 
 In `index.html`:
-- `<title>Chakali Jagadeesh — Backend-Focused Software Engineer</title>`
+- `<title>Chakali Jagadeesh — Software Developer</title>`
 - Meta description naming the role, stack, and availability.
 - `og:` and `twitter:` tags (type, title, description, url, image, card) — image points at
   `public/og-image.svg`, a generated 1200×630 card in the portfolio palette.

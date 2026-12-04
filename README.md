@@ -1,7 +1,7 @@
 # MyPortfolio Blueprint
 
 ## System Overview
-Personal portfolio website for **Chakali Jagadeesh**, Backend-Focused Software Engineer. A single-page React application built with **Vite, React 19, Tailwind CSS v4 and Framer Motion**, with sections for Home, About, Experience, Projects, Skills and Contact — plus a resume download and an optional EmailJS contact form.
+Personal portfolio website for **Chakali Jagadeesh**, Software Developer. A single-page React application built with **Vite, React 19, Tailwind CSS v4 and Framer Motion**, with sections for Home, About, Experience, Projects, Skills and Contact — plus a resume download and an optional EmailJS contact form.
 
 Dark theme first with a fully implemented light theme. Reusable presentational components under `src/components/` and all content under `src/data/`.
 

@@ -1,6 +1,6 @@
 export const profile = {
   name: "Chakali Jagadeesh",
-  title: "Backend-Focused Software Engineer",
+  title: "Software Developer",
   location: {
     city: "Kurnool",
     region: "Andhra Pradesh",
