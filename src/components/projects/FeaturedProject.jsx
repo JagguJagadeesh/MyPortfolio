@@ -8,15 +8,15 @@ import Tag from "../ui/Tag.jsx";
 function ContributionList({ title, items }) {
   return (
     <div>
-      <h4 className="font-mono text-xs tracking-[0.18em] text-accent uppercase">
+      <h4 className="font-mono text-xs tracking-tight text-accent uppercase">
         {title}
       </h4>
-      <ul className="mt-4 flex flex-col gap-3">
+      <ul className="mt-3 space-y-2">
         {items.map((item) => (
-          <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
+          <li key={item} className="flex gap-2 text-sm leading-relaxed text-ink-muted">
             <span
               aria-hidden="true"
-              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+              className="mt-1 h-1 w-1 shrink-0 rounded-full bg-accent"
             />
             <span>{item}</span>
           </li>
@@ -31,50 +31,46 @@ export default function FeaturedProject() {
 
   return (
     <Reveal>
-      <article className="overflow-hidden rounded-2xl border border-accent/30 bg-surface">
-        {/* Header band */}
-        <div className="grid gap-8 border-b border-border p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
-          <div>
-            <p className="font-mono text-xs tracking-[0.18em] text-accent uppercase">
+      <article className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
+          <div className="flex flex-col gap-4">
+            <p className="font-mono text-xs tracking-tight text-accent uppercase">
               {featuredProject.eyebrow}
             </p>
-
-            <h3 className="mt-4 text-3xl font-semibold text-ink sm:text-4xl">
+            <h3 className="text-xl font-semibold text-ink sm:text-2xl">
               {featuredProject.title}
             </h3>
-            <p className="mt-2 text-base text-ink-muted">{featuredProject.tagline}</p>
-
-            <p className="mt-6 max-w-xl leading-relaxed text-ink-muted">
+            <p className="mt-1 text-xs text-ink-faint">
+              {featuredProject.tagline}
+            </p>
+            <p className="mt-3 max-w-xl leading-relaxed text-ink-muted">
               {featuredProject.description}
             </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-start">
               <a
                 href={featuredProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast transition-opacity duration-200 hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
               >
                 View live app
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <a
                 href={featuredProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
               >
-                <FaGithub className="h-4 w-4" aria-hidden="true" />
+                <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
                 Backend repository
               </a>
             </div>
           </div>
-
-          {/* Preview image */}
-          <div className="overflow-hidden rounded-xl border border-border bg-surface-2">
+          <div className="hidden lg:block overflow-hidden rounded-lg border border-border bg-surface-2">
             <img
               src={featuredProject.image}
-              alt="FocusMate application interface showing the task calendar and focus tools"
+              alt="FocusMate application interface"
               width={631}
               height={378}
               loading="lazy"
@@ -83,8 +79,7 @@ export default function FeaturedProject() {
           </div>
         </div>
 
-        {/* Detail grid */}
-        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12">
+        <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-8">
           <ContributionList
             title="Backend & deployment"
             items={featuredProject.backendContributions}
@@ -92,26 +87,24 @@ export default function FeaturedProject() {
           <ContributionList title="Features" items={featuredProject.features} />
         </div>
 
-        {/* AI ChatMate */}
-        <div className="border-t border-border bg-surface-2 p-6 sm:p-8">
-          <div className="flex gap-4">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-accent">
+        <div className="mt-8 border-t border-border pt-6">
+          <div className="flex gap-3">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-accent">
               <Bot className="h-4 w-4" aria-hidden="true" />
             </span>
             <div>
-              <h4 className="text-base font-semibold text-ink">
+              <h4 className="text-sm font-semibold text-ink">
                 {aiFeature.title}
               </h4>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
                 {aiFeature.description}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Tech tags */}
-        <div className="border-t border-border p-6 sm:p-8">
-          <p className="mb-4 font-mono text-xs tracking-[0.18em] text-ink-faint uppercase">
+        <div className="mt-8 border-t border-border pt-6">
+          <p className="mb-3 font-mono text-xs tracking-tight text-ink-faint uppercase">
             Stack
           </p>
           <ul className="flex flex-wrap gap-2">

@@ -1,9 +1,24 @@
 import ContactForm from "./ContactForm.jsx";
 import ContactLinks from "./ContactLinks.jsx";
+import { useState } from "react";
+import { Check } from "lucide-react";
+
 import { profile } from "../../data/profile.js";
 import Section from "../layout/Section.jsx";
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access denied — mailto link still works.
+    }
+  };
+
   return (
     <Section
       id="contact"
@@ -12,37 +27,44 @@ export default function Contact() {
       description={`I'm currently looking for ${profile.careerObjective.roles[0].toLowerCase()} and related roles. ${profile.careerObjective.relocation}.`}
       headingId="contact-heading"
     >
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div>
-          <ContactLinks />
+          <ContactLinks onCopyEmail={copyEmail} />
 
           <div className="mt-8 rounded-xl border border-border bg-surface-2 p-5">
             <p className="text-sm leading-relaxed text-ink-muted">
               Prefer email? Reach me directly at{" "}
               <a
                 href={`mailto:${profile.email}`}
-                className="font-medium text-ink underline decoration-border underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent"
+                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-accent hover:decoration-accent"
               >
                 {profile.email}
-              </a>{" "}
+              </a>
+              {" "}
               or call{" "}
               <a
                 href={`tel:${profile.phoneHref}`}
-                className="font-medium text-ink underline decoration-border underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent"
+                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-accent hover:decoration-accent"
               >
                 {profile.phone}
               </a>
               .
             </p>
+            {copied && (
+              <p className="mt-3 text-xs text-accent">
+                <Check className="h-3 w-3 mr-1 shrink-0" aria-hidden="true" />
+                Email copied to clipboard
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-6 sm:p-8">
-          <h3 className="font-mono text-xs tracking-[0.18em] text-accent uppercase">
+        <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+          <h3 className="font-mono text-[10px] tracking-tight text-accent uppercase">
             Send a message
           </h3>
-          <p className="mt-3 mb-6 text-sm leading-relaxed text-ink-muted">
-            A short note about the role or the project works best.
+          <p className="mt-2 mb-5 text-sm leading-relaxed text-ink-muted">
+            A short note about the role or project works best.
           </p>
           <ContactForm />
         </div>
