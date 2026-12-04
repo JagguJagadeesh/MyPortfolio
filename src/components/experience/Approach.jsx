@@ -5,7 +5,7 @@ export default function Approach() {
   return (
     <div className="mt-12">
       <Reveal>
-        <p className="font-mono text-xs tracking-tight text-accent uppercase">
+        <p className="font-mono text-xs tracking-tight text-ink-faint">
           How I work
         </p>
         <h3 className="mt-2 text-lg font-semibold text-ink">
@@ -15,8 +15,8 @@ export default function Approach() {
 
       <ol className="mt-6 space-y-4">
         {approachSteps.map((step) => (
-          <li key={step.number} className="grid gap-4 sm:grid-cols-[2.5rem_1fr] items-start">
-            <span className="font-mono text-xs tracking-tight text-accent">
+          <li key={step.number} className="grid gap-1 sm:grid-cols-[2.5rem_1fr] items-start sm:gap-4">
+            <span className="font-mono text-xs text-ink-faint tabular-nums">
               {step.number}
             </span>
             <div>

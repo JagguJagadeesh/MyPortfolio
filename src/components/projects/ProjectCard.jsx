@@ -3,9 +3,8 @@ import Reveal from "../ui/Reveal.jsx";
 import Tag from "../ui/Tag.jsx";
 
 const statusStyles = {
-  live: "border-accent/40 bg-accent-soft text-accent",
-  "in-development":
-    "border-amber-500/40 bg-amber-500/10 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400",
+  live: "text-accent",
+  "in-development": "text-ink-faint",
 };
 
 export default function ProjectCard({ project, index }) {
@@ -13,11 +12,11 @@ export default function ProjectCard({ project, index }) {
 
   return (
     <Reveal delay={index * 0.05}>
-      <article className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-accent/40">
+      <article className="group flex h-full flex-col rounded-xl border border-border bg-surface p-5 transition-colors duration-150 hover:border-accent/40">
         <div className="flex items-start justify-between gap-3">
           <h3 className="text-base font-semibold text-ink">{project.title}</h3>
           <span
-            className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-tight uppercase ${statusStyles[project.status]}`}
+            className={`shrink-0 font-mono text-xs tracking-tight ${statusStyles[project.status]}`}
           >
             {project.statusLabel}
           </span>
@@ -34,7 +33,7 @@ export default function ProjectCard({ project, index }) {
               <li key={note} className="flex gap-2 text-xs leading-relaxed text-ink-faint">
                 <span
                   aria-hidden="true"
-                  className="mt-1 h-1 w-1 shrink-0 rounded-full bg-ink-faint"
+                  className="mt-1 h-1 w-1 shrink-0 rounded-full bg-ink-faint/40"
                 />
                 <span>{note}</span>
               </li>
@@ -52,10 +51,10 @@ export default function ProjectCard({ project, index }) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-1 border-t border-border pt-3 text-xs font-medium text-ink transition-colors duration-200 group-hover:text-accent"
+          className="mt-5 inline-flex items-center gap-1 border-t border-border pt-3 text-xs font-medium text-ink transition-colors duration-150 group-hover:text-accent"
         >
           {isLive ? "Visit website" : "View preview"}
-          <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5" aria-hidden="true" />
+          <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-1 group-hover:-translate-y-0.5" aria-hidden="true" />
           <span className="sr-only">{`${project.title} — ${isLive ? "visit website" : "view preview"}`}</span>
         </a>
       </article>

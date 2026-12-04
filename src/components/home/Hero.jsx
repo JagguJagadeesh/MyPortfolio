@@ -17,13 +17,13 @@ export default function Hero() {
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <Reveal>
-              <p className="mb-4 font-mono text-xs tracking-tight text-accent uppercase">
+              <p className="mb-4 font-mono text-xs tracking-tight text-ink-faint">
                 {profile.title}
               </p>
             </Reveal>
 
             <Reveal delay={0.05}>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+              <h1 className="text-3xl sm:text-4xl font-semibold text-ink">
                 {profile.name}
               </h1>
             </Reveal>
@@ -44,16 +44,16 @@ export default function Hero() {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start">
                 <a
                   href="#projects"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
                 >
-                  View Projects
+                  View projects
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
                 >
-                  Contact Me
+                  Contact me
                 </a>
               </div>
             </Reveal>
@@ -68,7 +68,7 @@ export default function Hero() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-200 hover:text-accent"
+                      className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-accent"
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       {social.label}
@@ -79,7 +79,7 @@ export default function Hero() {
                   href={profile.resume.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-200 hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-sm text-ink-muted transition-colors duration-150 hover:text-accent"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Resume
@@ -100,7 +100,7 @@ export default function Hero() {
                     className="aspect-square w-full object-cover object-top"
                   />
                 </div>
-                <span className="absolute -bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10px] font-semibold text-ink">
+                <span className="absolute -bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[10px] font-medium text-ink">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
                   Open to work
                 </span>

@@ -1,12 +1,13 @@
 import { stackPreview } from "../../data/profile.js";
 import Reveal from "../ui/Reveal.jsx";
+import Tag from "../ui/Tag.jsx";
 
 export default function StackStrip() {
   return (
-    <section aria-label="Technology stack" className="pt-20 pb-24">
+    <section aria-label="Technology stack" className="pb-20 sm:pb-24">
       <div className="mx-auto w-full max-w-4xl px-5 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="mb-4 font-mono text-xs tracking-tight text-ink-faint uppercase">
+          <p className="mb-4 font-mono text-xs tracking-tight text-ink-faint">
             Working with
           </p>
         </Reveal>
@@ -15,9 +16,9 @@ export default function StackStrip() {
           <ul className="flex flex-wrap gap-2">
             {stackPreview.map((tech) => (
               <li key={tech}>
-                <span className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink-muted transition-colors duration-200 hover:border-accent hover:text-accent">
+                <Tag className="transition-colors duration-150 hover:border-accent/40 hover:text-ink">
                   {tech}
-                </span>
+                </Tag>
               </li>
             ))}
           </ul>

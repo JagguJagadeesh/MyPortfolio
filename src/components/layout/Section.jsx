@@ -18,7 +18,7 @@ export default function Section({
       aria-labelledby={headingId}
       className={`border-t border-border py-20 sm:py-28 ${className}`}
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-4xl px-5 sm:px-6 lg:px-8">
         {(eyebrow || title) && (
           <SectionHeading
             eyebrow={eyebrow}

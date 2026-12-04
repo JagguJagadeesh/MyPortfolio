@@ -19,7 +19,7 @@ export default function Skills() {
             className="rounded-xl border border-border bg-surface p-5 sm:p-6"
           >
             <div className="flex flex-col gap-4">
-              <p className="font-mono text-xs tracking-tight text-accent uppercase">
+              <p className="font-mono text-xs tracking-tight text-ink-faint">
                 {group.label}
               </p>
               <ul className="flex flex-wrap gap-2">

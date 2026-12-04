@@ -51,7 +51,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
   }, [menuOpen]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
       scrolled
         ? "border-border bg-canvas/90 backdrop-blur-md"
         : "border-transparent bg-canvas/60 backdrop-blur-sm"
@@ -59,7 +59,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
       <nav aria-label="Primary" className="mx-auto flex h-14 w-full max-w-4xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <a
           href="#home"
-          className="flex items-center gap-2 font-mono text-sm font-semibold tracking-tight text-ink"
+          className="flex items-center gap-2 font-mono text-sm font-medium tracking-tight text-ink"
         >
           <span className="grid h-6 w-6 place-items-center rounded border border-border bg-surface text-xs text-accent">
             CJ
@@ -67,22 +67,25 @@ export default function Navbar({ isDark, onToggleTheme }) {
           <span className="hidden sm:inline">Chakali Jagadeesh</span>
         </a>
 
-        <ul className="hidden items-center gap-2 md:flex gap-6">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                aria-current={activeSection === item.id ? "page" : undefined}
-                className={`rounded-md px-3 py-2 text-sm transition-colors duration-200 ${
-                  activeSection === item.id
-                    ? "bg-accent text-accent-contrast"
-                    : "text-ink-muted hover:text-accent"
-                }`}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex h-9 items-center border-b px-3 text-sm transition-colors duration-150 ${
+                    isActive
+                      ? "border-accent text-ink"
+                      : "border-transparent text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
@@ -90,7 +93,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
             type="button"
             onClick={onToggleTheme}
             aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-            className="grid h-8 w-8 place-items-center rounded-md border border-border bg-surface text-ink-muted transition-colors duration-200 hover:text-accent"
+            className="grid h-8 w-8 place-items-center rounded border border-border bg-surface text-ink-muted transition-colors duration-150 hover:text-accent"
           >
             {isDark ? (
               <Sun className="h-4 w-4" aria-hidden="true" />
@@ -105,7 +108,7 @@ export default function Navbar({ isDark, onToggleTheme }) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="grid h-8 w-8 place-items-center rounded-md border border-border bg-surface text-ink transition-colors duration-200 hover:text-accent md:hidden"
+            className="grid h-8 w-8 place-items-center rounded border border-border bg-surface text-ink transition-colors duration-150 hover:text-accent md:hidden"
           >
             {menuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -116,23 +119,31 @@ export default function Navbar({ isDark, onToggleTheme }) {
         </div>
       </nav>
 
-      <div className="bg-canvas md:hidden">
-        <ul className="border-t border-border py-4 px-5 sm:px-6 space-y-1">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                onClick={() => setMenuOpen(false)}
-                className="block rounded-md px-3 py-3 text-sm text-ink-muted transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+      <div id="mobile-nav" className="bg-canvas md:hidden">
+        <ul className="border-t border-border py-2 px-5 sm:px-6">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex h-10 items-center border-l-2 pl-3 text-sm transition-colors duration-150 ${
+                    isActive
+                      ? "border-accent text-ink"
+                      : "border-transparent text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
           <li>
             <button
               onClick={onToggleTheme}
-              className="flex items-center gap-2 rounded-md px-3 py-3 text-sm text-ink transition-colors duration-200 hover:bg-accent-soft hover:text-accent"
+              className="flex h-10 w-full items-center gap-2 border-l-2 border-transparent pl-3 text-sm text-ink transition-colors duration-150 hover:text-accent"
               aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
             >
               {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}

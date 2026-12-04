@@ -1,3 +1,5 @@
+import focusmateImage from "../assets/focusmate.png";
+
 export const featuredProject = {
   id: "focusmate",
   eyebrow: "Featured / Personal Project",
@@ -7,7 +9,7 @@ export const featuredProject = {
     "FocusMate is a productivity application I designed and built end to end — a single place to plan the day, focus in timed blocks, take visual notes, keep study videos organised, and store reference documents.",
   liveUrl: "https://focus-mate-fe.vercel.app/",
   repoUrl: "https://github.com/JagguJagadeesh/FocusMate-BE",
-  image: "../assets/focusmate.png",
+  image: focusmateImage,
   tech: [
     "TypeScript",
     "Next.js",

@@ -1,3 +1,5 @@
+import gdscImage from "../assets/gdsc.jpeg";
+
 export const roles = [
   {
     id: "galacticos-media",
@@ -47,7 +49,7 @@ export const achievements = [
     year: "2024",
     description:
       "Our team's project placed second at the college GDSC hackathon, competing against more than 30 teams.",
-    image: "../assets/gdsc.jpeg",
+    image: gdscImage,
     tags: ["React", "Node.js", "Team Work", "Problem Solving"],
   },
 ];

@@ -18,7 +18,9 @@ const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 const fieldClass =
-  "w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint transition-colors duration-200 focus:border-accent focus:outline-none";
+  "w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint transition-colors duration-150 focus:border-accent focus:outline-none";
+
+const labelClass = "font-mono text-xs text-ink-faint";
 
 export default function ContactForm() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
@@ -68,10 +70,7 @@ export default function ContactForm() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label
-            htmlFor="contact-name"
-            className="font-mono text-[10px] tracking-tight text-ink-faint uppercase"
-          >
+          <label htmlFor="contact-name" className={labelClass}>
             Name
           </label>
           <input
@@ -85,17 +84,14 @@ export default function ContactForm() {
             {...register("user_name")}
           />
           {errors.user_name && (
-            <p id="contact-name-error" role="alert" className="text-[10px] text-red-500">
+            <p id="contact-name-error" role="alert" className="text-xs text-red-500">
               {errors.user_name.message}
             </p>
           )}
         </div>
 
         <div className="flex flex-col gap-2">
-          <label
-            htmlFor="contact-email"
-            className="font-mono text-[10px] tracking-tight text-ink-faint uppercase"
-          >
+          <label htmlFor="contact-email" className={labelClass}>
             Email
           </label>
           <input
@@ -109,7 +105,7 @@ export default function ContactForm() {
             {...register("user_email")}
           />
           {errors.user_email && (
-            <p id="contact-email-error" role="alert" className="text-[10px] text-red-500">
+            <p id="contact-email-error" role="alert" className="text-xs text-red-500">
               {errors.user_email.message}
             </p>
           )}
@@ -117,23 +113,20 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor="contact-message"
-          className="font-mono text-[10px] tracking-tight text-ink-faint uppercase"
-        >
+        <label htmlFor="contact-message" className={labelClass}>
           Message
         </label>
         <textarea
           id="contact-message"
           rows={5}
-          placeholder="Tell me about the role or project..."
+          placeholder="Tell me about the role or project"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
           className={`${fieldClass} resize-y`}
           {...register("message")}
         />
         {errors.message && (
-          <p id="contact-message-error" role="alert" className="text-[10px] text-red-500">
+          <p id="contact-message-error" role="alert" className="text-xs text-red-500">
             {errors.message.message}
           </p>
         )}
@@ -142,7 +135,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === "sending" ? (
           <>
@@ -160,7 +153,7 @@ export default function ContactForm() {
       {/* Outcome messages — the form stays visible either way. */}
       {status === "sent" && (
         <p className="text-sm text-accent">
-          Message sent — thanks for reaching out.
+          Message sent — thanks for reaching out
         </p>
       )}
 
@@ -168,17 +161,17 @@ export default function ContactForm() {
         <>
           <p className="text-sm text-ink-muted">
             Sorry for that — the message couldn&apos;t be sent. Try another way
-            to connect below:
+            to connect below
           </p>
           <button
             type="button"
             onClick={openWhatsApp}
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
           >
             <span className="font-medium text-accent">Message via WhatsApp</span>
           </button>
-          <p className="mt-2 text-[10px] text-ink-faint">
-            Your details are pre-filled — just send it.
+          <p className="mt-2 text-xs text-ink-faint">
+            Your details are pre-filled — just send it
           </p>
         </>
       )}

@@ -4,6 +4,7 @@ import Approach from "./Approach.jsx";
 import Reveal from "../ui/Reveal.jsx";
 import RoleCard from "./RoleCard.jsx";
 import Section from "../layout/Section.jsx";
+import Tag from "../ui/Tag.jsx";
 
 export default function Experience() {
   const professional = roles.filter((r) => r.type === "professional");
@@ -36,7 +37,7 @@ export default function Experience() {
                 className="h-32 w-full object-cover sm:h-full"
               />
               <div className="p-4 sm:p-0">
-                <p className="font-mono text-xs tracking-tight text-accent uppercase">
+                <p className="font-mono text-xs tracking-tight text-ink-faint">
                   {achievement.position}
                 </p>
                 <h3 className="mt-2 text-base font-semibold text-ink">
@@ -51,9 +52,7 @@ export default function Experience() {
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {achievement.tags.map((tag) => (
                     <li key={tag}>
-                      <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs text-ink-muted">
-                        {tag}
-                      </span>
+                      <Tag>{tag}</Tag>
                     </li>
                   ))}
                 </ul>
@@ -65,7 +64,7 @@ export default function Experience() {
 
       <div className="mt-12">
         <Reveal>
-          <p className="font-mono text-xs tracking-tight text-ink-faint uppercase">
+          <p className="font-mono text-xs tracking-tight text-ink-faint">
             Personal projects
           </p>
         </Reveal>

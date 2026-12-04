@@ -24,7 +24,7 @@ export default function Contact() {
       id="contact"
       eyebrow="Contact"
       title="Get in touch"
-      description={`I'm currently looking for ${profile.careerObjective.roles[0].toLowerCase()} and related roles. ${profile.careerObjective.relocation}.`}
+      description={`I'm currently looking for a ${profile.careerObjective.roles[0]} role and related positions. ${profile.careerObjective.relocation}.`}
       headingId="contact-heading"
     >
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
@@ -36,7 +36,7 @@ export default function Contact() {
               Prefer email? Reach me directly at{" "}
               <a
                 href={`mailto:${profile.email}`}
-                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-accent hover:decoration-accent"
+                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-150 hover:text-accent hover:decoration-accent"
               >
                 {profile.email}
               </a>
@@ -44,15 +44,15 @@ export default function Contact() {
               or call{" "}
               <a
                 href={`tel:${profile.phoneHref}`}
-                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-accent hover:decoration-accent"
+                className="font-medium text-ink underline decoration-border underline-offset-2 transition-colors duration-150 hover:text-accent hover:decoration-accent"
               >
                 {profile.phone}
               </a>
               .
             </p>
             {copied && (
-              <p className="mt-3 text-xs text-accent">
-                <Check className="h-3 w-3 mr-1 shrink-0" aria-hidden="true" />
+              <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-accent">
+                <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
                 Email copied to clipboard
               </p>
             )}
@@ -60,7 +60,7 @@ export default function Contact() {
         </div>
 
         <div className="rounded-xl border border-border bg-surface p-5 sm:p-6">
-          <h3 className="font-mono text-[10px] tracking-tight text-accent uppercase">
+          <h3 className="font-mono text-xs tracking-tight text-ink-faint">
             Send a message
           </h3>
           <p className="mt-2 mb-5 text-sm leading-relaxed text-ink-muted">

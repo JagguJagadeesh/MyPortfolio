@@ -1,4 +1,5 @@
-import { Copy, Link, Mail, Phone } from "lucide-react";
+import { Copy, Mail, Phone } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 import { profile } from "../../data/profile.js";
 import Reveal from "../ui/Reveal.jsx";
@@ -27,7 +28,7 @@ const contactItems = [
     label: "GitHub",
     value: "github.com/JagguJagadeesh",
     href: profile.github,
-    icon: Link,
+    icon: FaGithub,
     copyable: false,
     external: true,
   },
@@ -36,7 +37,7 @@ const contactItems = [
     label: "LinkedIn",
     value: "linkedin.com/in/jagadeesh15",
     href: profile.linkedin,
-    icon: Link,
+    icon: FaLinkedin,
     copyable: false,
     external: true,
   },
@@ -44,30 +45,28 @@ const contactItems = [
 
 export default function ContactLinks({ onCopyEmail }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="border-t border-border">
       {contactItems.map((item, index) => {
         const Icon = item.icon;
         return (
           <Reveal key={item.id} delay={index * 0.05}>
-            <li className="h-full">
-              <div className="group flex h-full items-start justify-between gap-3 rounded-xl border border-border bg-surface p-4 sm:p-5 transition-colors duration-200 hover:border-accent/40">
+            <li className="border-b border-border">
+              <div className="group flex items-center gap-3 py-3">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-ink-muted">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <a
                   href={item.href}
                   {...(item.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="flex min-w-0 gap-3"
+                  className="flex min-w-0 flex-1 items-baseline gap-3"
                 >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-accent">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="shrink-0 font-mono text-xs text-ink-faint">
+                    {item.label}
                   </span>
-                  <span className="min-w-0">
-                    <span className="block font-mono text-[10px] tracking-tight text-ink-faint uppercase">
-                      {item.label}
-                    </span>
-                    <span className="mt-1 block truncate text-sm font-medium text-ink transition-colors duration-200 group-hover:text-accent">
-                      {item.value}
-                    </span>
+                  <span className="min-w-0 truncate text-sm text-ink transition-colors duration-150 group-hover:text-accent">
+                    {item.value}
                   </span>
                 </a>
 
@@ -76,7 +75,7 @@ export default function ContactLinks({ onCopyEmail }) {
                     type="button"
                     onClick={onCopyEmail}
                     aria-label={`Copy email address ${profile.email}`}
-                    className="shrink-0 rounded-md border border-border bg-surface-2 p-2 text-ink-faint transition-colors duration-200 hover:text-accent"
+                    className="shrink-0 rounded-md border border-border bg-surface-2 p-2 text-ink-faint transition-colors duration-150 hover:text-accent"
                   >
                     <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
