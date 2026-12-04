@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,9 +41,9 @@ const Contact = () => {
     autoClose: 4000,
   });
 
-  const sendEmail = async () => {
+  const sendEmail = useCallback(async () => {
     setIsSubmitting(true);
-    
+
     try {
       await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -55,15 +55,19 @@ const Contact = () => {
       );
       notifySuccess();
       reset();
-    } catch (error) {
+    } catch {
       notifyFail();
     } finally {
       setIsSubmitting(false);
     }
+  }, [formRef, notifySuccess, notifyFail, reset]);
+
+  const handleSubmitForm = (e) => {
+    e.preventDefault();
+    handleSubmit(sendEmail)(e);
   };
 
   const inputStyle = `
-    w-full 
     px-3 py-3 sm:px-4 sm:py-3 md:px-4 md:py-4
     text-sm sm:text-base
     bg-zinc-50 dark:bg-zinc-800 
@@ -101,7 +105,7 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <form ref={formRef} onSubmit={handleSubmit(sendEmail)} className="space-y-4 sm:space-y-6">
+        <form ref={formRef} onSubmit={handleSubmitForm} className="space-y-4 sm:space-y-6">
           {/* Name & Email Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <motion.div

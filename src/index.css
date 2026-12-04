@@ -1,10 +1,20 @@
+@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Turret+Road:wght@400;500;700&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+@theme {
+  --font-turret: "Turret Road", cursive;
+  --width-128: 32rem;
+  --screen-mobile: 480px;
+  --screen-tablet: 640px;
+  --screen-laptop: 1024px;
+  --screen-desktop: 1280px;
+  --perspective-1000: 1000px;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  @apply font-turret;
+  font-family: var(--font-turret);
 }
 
 /* Add smooth scroll behavior */
