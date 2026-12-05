@@ -27,17 +27,17 @@ export default function SkillsSection() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <section className="py-20 bg-white dark:bg-zinc-950">
+      <section className="py-20 bg-[var(--color-bg-primary)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-14">
-            <h2 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-zinc-100">
+            <h2 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
               Tech Stack
             </h2>
-            <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+            <p className="mt-3 text-[var(--color-text-muted)]">
               Technologies I use to build reliable, scalable applications.
             </p>
-            <div className="mt-5 w-16 h-1 bg-violet-600 mx-auto rounded-full" />
+            <div className="mt-5 w-16 h-1 bg-[var(--color-arc-reactor-blue)] mx-auto rounded-full" />
           </div>
 
           {/* Skills */}
@@ -49,9 +49,9 @@ export default function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8"
+                className="border border-[var(--color-border-subtle)] bg-[var(--color-bg-card)] rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-[var(--color-arc-reactor-blue)]/30"
               >
-                <h3 className="text-xl font-semibold text-zinc-800 dark:text-zinc-200 mb-5">
+                <h3 className="text-xl font-semibold mb-5 bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
                   {group.title}
                 </h3>
 
@@ -60,11 +60,11 @@ export default function SkillsSection() {
                     <span
                       key={skill}
                       className="px-4 py-2 rounded-lg text-sm sm:text-base font-medium
-                                 bg-zinc-100 dark:bg-zinc-900
-                                 text-zinc-800 dark:text-zinc-200
-                                 border border-zinc-200 dark:border-zinc-800
-                                 hover:border-violet-500 hover:text-violet-600
-                                 transition"
+                                 bg-[var(--color-titanium-silver)]/10 dark:bg-[var(--color-titanium-silver)]/20
+                                 text-[var(--color-text-primary)]
+                                 border border-[var(--color-border-subtle)]
+                                 hover:border-[var(--color-arc-reactor-blue)] hover:text-[var(--color-arc-reactor-blue)]
+                                 transition-all duration-200 cursor-default"
                     >
                       {skill}
                     </span>
