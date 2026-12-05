@@ -26,22 +26,22 @@ const HeroImageCard = () => {
                     y: -10,
                     transition: { type: "spring", stiffness: 300, damping: 20 }
                 } : {}} // Disable hover when modal is open
-                className="relative group"
+                className="relative group arc-glow"
             >
-                {/* Card Shadow */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-600/20 to-purple-600/20 rounded-2xl blur-xl scale-105 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                {/* Card Shadow - Arc Reactor Blue Glow */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-arc-reactor-blue)]/20 to-[var(--color-arc-reactor-blue)]/10 rounded-2xl blur-xl scale-105 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 {/* Image Container */}
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] bg-gradient-to-br from-violet-500 to-purple-600 p-1 rounded-2xl shadow-2xl">
-                    <div className="w-full h-full bg-white dark:bg-zinc-900 rounded-xl overflow-hidden relative">
+                <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] bg-gradient-to-br from-[var(--color-armor-red)] to-[var(--color-iron-man-crimson)] p-1 rounded-2xl shadow-2xl border border-[var(--color-arc-reactor-blue)]/30">
+                    <div className="w-full h-full bg-[var(--color-bg-card)] rounded-xl overflow-hidden relative">
                         <img
                             src={HeroImage}
                             alt="Jagadeesh Chakali"
                             className="w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-110 group-hover:brightness-110"
                         />
 
-                        {/* Hover Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-violet-600/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        {/* Hover Overlay - Arc Reactor Blue */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-arc-reactor-blue)]/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     </div>
                 </div>
 
@@ -50,10 +50,10 @@ const HeroImageCard = () => {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 1.8, type: "spring", stiffness: 200 }}
-                    className="absolute -bottom-3 -left-3 bg-white dark:bg-zinc-800 text-green-600 text-sm font-semibold px-4 py-2 rounded-full shadow-lg border-2 border-green-500"
+                    className="absolute -bottom-3 -left-3 bg-[var(--color-bg-card)] text-[var(--color-metallic-gold)] text-sm font-semibold px-4 py-2 rounded-full shadow-lg border-2 border-[var(--color-metallic-gold)]"
                 >
                     <div className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <div className="w-2 h-2 bg-[var(--color-metallic-gold)] rounded-full animate-pulse"></div>
                         Open to Work
                     </div>
                 </motion.div>
