@@ -1,6 +1,69 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Turret+Road:wght@400;500;700&display=swap');
 
+/* Iron Man / Stark Industries Theme Tokens */
+:root {
+  /* Core Palette */
+  --color-armor-red: #B5121B;
+  --color-iron-man-crimson: #E62429;
+  --color-metallic-gold: #D4A843;
+  --color-armor-gold: #F5C542;
+  --color-arc-reactor-blue: #00CFFF;
+  --color-titanium-silver: #A7ADB4;
+  --color-obsidian-black: #090B10;
+  --color-armor-graphite: #171B22;
+  --color-reactor-white: #F5F7FA;
+
+  /* Semantic Aliases - Dark Mode (Default) */
+  --color-bg-primary: var(--color-obsidian-black);
+  --color-bg-secondary: var(--color-armor-graphite);
+  --color-bg-card: var(--color-armor-graphite);
+  --color-bg-hover: #1F242D;
+  --color-text-primary: var(--color-reactor-white);
+  --color-text-secondary: #C8CCD1;
+  --color-text-muted: #8B9199;
+  --color-accent-primary: var(--color-armor-red);
+  --color-accent-hover: var(--color-iron-man-crimson);
+  --color-accent-premium: var(--color-metallic-gold);
+  --color-accent-glow: var(--color-armor-gold);
+  --color-accent-tech: var(--color-arc-reactor-blue);
+  --color-border: var(--color-titanium-silver);
+  --color-border-subtle: #2D333B;
+  --color-glow: var(--color-arc-reactor-blue);
+  --color-error: var(--color-iron-man-crimson);
+  --color-focus: var(--color-arc-reactor-blue);
+
+  /* Font */
+  --font-turret: "Turret Road", cursive;
+}
+
+/* Light Mode Overrides */
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    --color-bg-primary: var(--color-reactor-white);
+    --color-bg-secondary: #E8EBEF;
+    --color-bg-card: var(--color-reactor-white);
+    --color-bg-hover: #DCE0E5;
+    --color-text-primary: var(--color-obsidian-black);
+    --color-text-secondary: #3D444D;
+    --color-text-muted: #6B727C;
+    --color-border: #C8CCD1;
+    --color-border-subtle: #DCE0E5;
+  }
+}
+
+.dark {
+  --color-bg-primary: var(--color-obsidian-black);
+  --color-bg-secondary: var(--color-armor-graphite);
+  --color-bg-card: var(--color-armor-graphite);
+  --color-bg-hover: #1F242D;
+  --color-text-primary: var(--color-reactor-white);
+  --color-text-secondary: #C8CCD1;
+  --color-text-muted: #8B9199;
+  --color-border: var(--color-titanium-silver);
+  --color-border-subtle: #2D333B;
+}
+
 @theme {
   --font-turret: "Turret Road", cursive;
   --width-128: 32rem;
@@ -15,6 +78,8 @@
 
 body {
   font-family: var(--font-turret);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }
 
 /* Add smooth scroll behavior */
@@ -28,19 +93,64 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--color-bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #7843E9, #6c30f7);
+  background: linear-gradient(to bottom, var(--color-armor-red), var(--color-iron-man-crimson));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #6c30f7, #5a1f9e);
+  background: linear-gradient(to bottom, var(--color-iron-man-crimson), var(--color-armor-red));
 }
 
 /* Smooth animations */
 * {
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Arc Reactor Pulse Animation */
+@keyframes arc-reactor-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-arc-reactor-blue), 0 0 40px color-mix(in srgb, var(--color-arc-reactor-blue) 50%, transparent), 0 0 60px color-mix(in srgb, var(--color-arc-reactor-blue) 25%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 30px var(--color-arc-reactor-blue), 0 0 60px color-mix(in srgb, var(--color-arc-reactor-blue) 50%, transparent), 0 0 90px color-mix(in srgb, var(--color-arc-reactor-blue) 25%, transparent);
+  }
+}
+
+@keyframes hud-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.arc-glow {
+  animation: arc-reactor-pulse 2s ease-in-out infinite;
+}
+
+.hud-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-arc-reactor-blue), transparent);
+  animation: hud-scan 3s linear infinite;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.3;
+}
+
+.metallic-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
 }
