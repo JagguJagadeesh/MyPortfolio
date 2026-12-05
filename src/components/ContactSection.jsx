@@ -71,18 +71,22 @@ export default function ContactSection() {
     w-full
     px-3 py-3 sm:px-4 sm:py-3 md:px-4 md:py-4
     text-sm sm:text-base
-    bg-zinc-50 dark:bg-zinc-800
-    border border-zinc-200 dark:border-zinc-600
+    bg-[var(--color-titanium-silver)]/10 dark:bg-[var(--color-titanium-silver)]/20
+    border border-[var(--color-border-subtle)]
     rounded-lg
-    text-zinc-900 dark:text-white
-    placeholder:text-zinc-500 dark:placeholder:text-zinc-400
-    focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent
+    text-[var(--color-text-primary)]
+    placeholder:text-[var(--color-text-muted)]
+    focus:outline-none focus:ring-2 focus:ring-[var(--color-arc-reactor-blue)] focus:border-transparent
     transition-all duration-300
     touch-manipulation
   `;
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 dark:from-zinc-950 relative overflow-hidden">
+    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-[var(--color-bg-primary)] relative overflow-hidden">
+      {/* Background glow blobs */}
+      <div className="absolute top-10 left-10 w-72 h-72 bg-[var(--color-arc-reactor-blue)]/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[var(--color-armor-red)]/10 rounded-full blur-3xl" />
+
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -92,12 +96,12 @@ export default function ContactSection() {
           className="mb-16"
         >
           <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-            Get&nbsp;In <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">Touch</span>
+            Get&nbsp;In <span className="bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">Touch</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-violet-600 to-purple-600 mx-auto rounded-full mb-8"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-[var(--color-arc-reactor-blue)] to-[var(--color-metallic-gold)] mx-auto rounded-full mb-8"></div>
 
-          <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-8">
-            Ready to bring your ideas to life? Let&nbsp;s start a conversation.
+          <p className="text-xl text-[var(--color-text-secondary)] mb-8">
+            Ready to bring your ideas to life? Let&apos;s start a conversation.
           </p>
         </motion.div>
 
@@ -109,7 +113,7 @@ export default function ContactSection() {
         >
           <div className="w-full px-4 sm:px-6 lg:px-8">
             <motion.div
-              className="max-w-2xl mx-auto bg-white dark:bg-zinc-900 rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl border border-zinc-200 dark:border-zinc-700 p-4 sm:p-6 md:p-8"
+              className="max-w-2xl mx-auto bg-[var(--color-bg-card)] rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl border border-[var(--color-border-subtle)] p-4 sm:p-6 md:p-8"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -123,10 +127,10 @@ export default function ContactSection() {
                 transition={{ duration: 0.5 }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-zinc-800 dark:text-white mb-2">
-                  Let&nbsp;s Work Together
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
+                  Let&apos;s Work Together
                 </h3>
-                <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+                <p className="text-sm sm:text-base text-[var(--color-text-muted)]">
                   Got a project in mind? Drop me a message!
                 </p>
               </motion.div>
@@ -141,8 +145,8 @@ export default function ContactSection() {
                     viewport={{ once: true }}
                     className="space-y-2"
                   >
-                    <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                      <FiUser className="text-violet-600 text-sm sm:text-base" />
+                    <label className="flex items-center gap-2 text-sm font-medium bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
+                      <FiUser className="text-[var(--color-arc-reactor-blue)] text-sm sm:text-base" />
                       <span>Name</span>
                     </label>
                     <input
@@ -155,7 +159,7 @@ export default function ContactSection() {
                       <motion.p
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
-                        className="text-xs sm:text-sm text-red-500"
+                        className="text-xs sm:text-sm text-[var(--color-error)]"
                       >
                         {errors.user_name.message}
                       </motion.p>
@@ -169,8 +173,8 @@ export default function ContactSection() {
                     viewport={{ once: true }}
                     className="space-y-2"
                   >
-                    <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                      <FiMail className="text-violet-600 text-sm sm:text-base" />
+                    <label className="flex items-center gap-2 text-sm font-medium bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
+                      <FiMail className="text-[var(--color-arc-reactor-blue)] text-sm sm:text-base" />
                       <span>Email</span>
                     </label>
                     <input
@@ -184,7 +188,7 @@ export default function ContactSection() {
                       <motion.p
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
-                        className="text-xs sm:text-sm text-red-500"
+                        className="text-xs sm:text-sm text-[var(--color-error)]"
                       >
                         {errors.user_email.message}
                       </motion.p>
@@ -200,8 +204,8 @@ export default function ContactSection() {
                   viewport={{ once: true }}
                   className="space-y-2"
                 >
-                  <label className="flex items-center gap-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    <FiMessageSquare className="text-violet-600 text-sm sm:text-base" />
+                  <label className="flex items-center gap-2 text-sm font-medium bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
+                    <FiMessageSquare className="text-[var(--color-arc-reactor-blue)] text-sm sm:text-base" />
                     <span>Message</span>
                   </label>
                   <textarea
@@ -214,7 +218,7 @@ export default function ContactSection() {
                     <motion.p
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
-                      className="text-xs sm:text-sm text-red-500"
+                      className="text-xs sm:text-sm text-[var(--color-error)]"
                     >
                       {errors.message.message}
                     </motion.p>
@@ -239,9 +243,9 @@ export default function ContactSection() {
                       py-3 sm:py-4
                       px-4 sm:px-6
                       text-sm sm:text-base font-semibold
-                      bg-gradient-to-r from-violet-600 to-purple-600
-                      hover:from-violet-700 hover:to-purple-700
-                      text-white
+                      bg-gradient-to-r from-[var(--color-armor-red)] to-[var(--color-iron-man-crimson)]
+                      hover:from-[var(--color-iron-man-crimson)] hover:to-[var(--color-armor-red)]
+                      text-[var(--color-reactor-white)]
                       rounded-lg sm:rounded-xl
                       shadow-lg hover:shadow-xl
                       transition-all duration-300
@@ -253,7 +257,7 @@ export default function ContactSection() {
                   >
                     {isSubmitting ? (
                       <>
-                        <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                        <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-[var(--color-reactor-white)]/30 border-t-[var(--color-reactor-white)] rounded-full animate-spin"></div>
                         <span>Sending...</span>
                       </>
                     ) : (
@@ -265,39 +269,25 @@ export default function ContactSection() {
                   </motion.button>
                 </motion.div>
               </form>
-
-              {/* Additional Info for Mobile */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                viewport={{ once: true }}
-                className="mt-6 sm:mt-8 text-center sm:hidden"
-              >
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Usually respond within 24 hours
-                </p>
-              </motion.div>
             </motion.div>
-
-            <ToastContainer
-              position={window.innerWidth < 768 ? "top-center" : "bottom-center"}
-              autoClose={3000}
-              hideProgressBar={false}
-              newestOnTop={false}
-              closeOnClick
-              rtl={false}
-              pauseOnFocusLoss
-              draggable
-              pauseOnHover
-              toastStyle={{
-                fontSize: window.innerWidth < 640 ? '14px' : '16px',
-                borderRadius: '12px',
-              }}
-            />
           </div>
         </motion.div>
       </div>
+
+      <ToastContainer
+        position={window.innerWidth < 768 ? "top-center" : "bottom-center"}
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="dark"
+        className="z-50"
+        toastClassName="bg-[var(--color-bg-card)] text-[var(--color-text-primary)] border border-[var(--color-border-subtle)]"
+      />
     </section>
   );
 }
