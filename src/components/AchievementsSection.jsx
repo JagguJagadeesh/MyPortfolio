@@ -24,10 +24,10 @@ export default function AchievementsSection() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <section id="achievements" className="py-20 dark:bg-zinc-950 relative overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute top-10 left-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+      <section id="achievements" className="py-20 bg-[var(--color-bg-primary)] relative overflow-hidden">
+        {/* Background Elements - Arc Reactor Blue and Armor Red glows */}
+        <div className="absolute top-10 left-10 w-72 h-72 bg-[var(--color-arc-reactor-blue)]/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[var(--color-armor-red)]/10 rounded-full blur-3xl"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
@@ -39,15 +39,15 @@ export default function AchievementsSection() {
             className="text-center mb-16"
           >
             <div className="flex items-center justify-center gap-3 mb-4">
-              <HiSparkles className="text-3xl text-violet-600" />
+              <HiSparkles className="text-3xl text-[var(--color-arc-reactor-blue)]" />
               <h2 className="text-4xl sm:text-5xl font-bold">
-                <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
                   Achievements
                 </span>
               </h2>
-              <HiSparkles className="text-3xl text-violet-600" />
+              <HiSparkles className="text-3xl text-[var(--color-arc-reactor-blue)]" />
             </div>
-            <div className="w-24 h-1 bg-gradient-to-r from-violet-600 to-purple-600 mx-auto rounded-full mb-6"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-[var(--color-arc-reactor-blue)] to-[var(--color-metallic-gold)] mx-auto rounded-full mb-6"></div>
           </motion.div>
 
           {/* Achievements Grid */}
@@ -60,11 +60,11 @@ export default function AchievementsSection() {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -10 }}
-                className="group relative bg-white/80 dark:bg-zinc-800/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl border border-zinc-200/50 dark:border-zinc-700/50 overflow-hidden transition-all duration-500"
+                className="group relative bg-[var(--color-bg-card)]/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl border border-[var(--color-border-subtle)] overflow-hidden transition-all duration-500"
               >
-                {/* Achievement Badge */}
+                {/* Achievement Badge - Armor Gold gradient */}
                 <div className="absolute top-4 right-4 z-10">
-                  <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
+                  <div className="bg-gradient-to-r from-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] text-[var(--color-obsidian-black)] px-3 py-1 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
                     <FaTrophy className="text-xs" />
                     {item.position}
                   </div>
@@ -75,14 +75,16 @@ export default function AchievementsSection() {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                  {/* Overlay - Arc Reactor Blue gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-arc-reactor-blue)]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                   {/* Overlay Content */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="flex items-center gap-2 text-sm">
-                      <FaCalendarAlt />
+                  <div className="absolute bottom-4 left-4 right-4 text-[var(--color-reactor-white)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+                      <FaCalendarAlt className="text-[var(--color-arc-reactor-blue)]" />
                       <span>{item.date}</span>
                       <span className="mx-2">•</span>
                       <span>{item.category}</span>
@@ -93,59 +95,59 @@ export default function AchievementsSection() {
                 {/* Content Section */}
                 <div className="p-6 space-y-4">
                   <div>
-                    <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-200 mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors duration-300">
+                    <h3 className="text-xl font-bold text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-arc-reactor-blue)] transition-colors duration-300 bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
                       {item.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 mb-3">
-                      <FaUsers />
+                    <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)] mb-3">
+                      <FaUsers className="text-[var(--color-arc-reactor-blue)]" />
                       <span>{item.organization}</span>
                     </div>
                   </div>
 
-                  <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed">
                     {item.description.length > 120
                       ? `${item.description.substring(0, 120)}...`
                       : item.description}
                   </p>
 
-                  {/* Skills Tags */}
+                  {/* Skills Tags - Armor Red background with Armor Gold text */}
                   <div className="flex flex-wrap gap-2">
                     {item.skills.slice(0, 3).map((skill, skillIndex) => (
                       <span
                         key={skillIndex}
-                        className="px-3 py-1 text-xs font-medium bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-full"
+                        className="px-3 py-1 text-xs font-medium bg-[var(--color-armor-red)]/20 text-[var(--color-armor-gold)] rounded-full border border-[var(--color-armor-red)]/30"
                       >
                         {skill}
                       </span>
                     ))}
                     {item.skills.length > 3 && (
-                      <span className="px-3 py-1 text-xs font-medium bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">
+                      <span className="px-3 py-1 text-xs font-medium bg-[var(--color-titanium-silver)]/10 dark:bg-[var(--color-titanium-silver)]/20 text-[var(--color-text-muted)] rounded-full border border-[var(--color-border-subtle)]">
                         +{item.skills.length - 3} more
                       </span>
                     )}
                   </div>
 
                   {/* Achievement Stats */}
-                  <div className="pt-4 border-t border-zinc-200 dark:border-zinc-700">
+                  <div className="pt-4 border-t border-[var(--color-border-subtle)]">
                     <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center gap-1 text-violet-600 dark:text-violet-400">
+                      <div className="flex items-center gap-1 text-[var(--color-arc-reactor-blue)]">
                         <FaCode />
                         <span className="font-medium">Tech Event</span>
                       </div>
-                      <div className="text-zinc-500 dark:text-zinc-400">
+                      <div className="text-[var(--color-text-muted)]">
                         {item.date}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-500/0 via-purple-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:via-purple-500/0 group-hover:to-indigo-500/5 transition-all duration-500 pointer-events-none"></div>
+                {/* Glow Effect - Arc Reactor Blue */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-arc-reactor-blue)]/0 via-transparent to-[var(--color-armor-red)]/0 group-hover:from-[var(--color-arc-reactor-blue)]/10 group-hover:to-[var(--color-armor-red)]/10 transition-all duration-500 pointer-events-none"></div>
               </motion.div>
             ))}
           </div>
 
-          {/* Add Achievement CTA */}
+          {/* Add Achievement CTA - Armor Red themed */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -153,11 +155,11 @@ export default function AchievementsSection() {
             viewport={{ once: true }}
             className="text-center mt-16"
           >
-            <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-100 to-purple-100 dark:from-violet-900/20 dark:to-purple-900/20 rounded-2xl border border-violet-200 dark:border-violet-800">
+            <div className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--color-armor-red)]/10 dark:bg-[var(--color-armor-red)]/20 rounded-2xl border border-[var(--color-armor-red)]/30">
               <div className="text-2xl">🎯</div>
               <div className="text-left">
-                <p className="text-violet-800 dark:text-violet-300 font-semibold">More achievements coming soon!</p>
-                <p className="text-violet-600 dark:text-violet-400 text-sm">Stay tuned for more milestones</p>
+                <p className="text-[var(--color-armor-gold)] font-semibold">More achievements coming soon!</p>
+                <p className="text-[var(--color-text-muted)] text-sm">Stay tuned for more milestones</p>
               </div>
             </div>
           </motion.div>
