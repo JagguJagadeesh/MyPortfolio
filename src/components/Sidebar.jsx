@@ -21,7 +21,7 @@ const Sidebar = () => {
     <>
       {/* Desktop Sidebar */}
       <motion.div
-        className="hidden sm:flex w-14 fixed left-0 top-1/4 text-black p-4 rounded-lg z-40 dark:text-white bg-transparent flex-col items-center gap-10"
+        className="hidden sm:flex w-14 fixed left-0 top-1/4 p-4 rounded-lg z-40 flex-col items-center gap-10"
         initial={{ opacity: 0, x: -30 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -35,7 +35,7 @@ const Sidebar = () => {
             whileHover={{ scale: 1.2, rotate: 6 }}
             whileTap={{ scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300 }}
-            className="hover:text-violet-700"
+            className="text-[var(--color-text-primary)] hover:text-[var(--color-arc-reactor-blue)] transition-colors duration-200"
           >
             {item.icon}
           </motion.a>
@@ -46,9 +46,9 @@ const Sidebar = () => {
       <div className="sm:hidden fixed bottom-6 left-4 z-50">
         <button
           onClick={() => setOpen(!open)}
-          className="w-12 h-12 bg-violet-600 text-white rounded-full shadow-lg flex items-center justify-center"
+          className="w-12 h-12 bg-gradient-to-r from-[var(--color-armor-red)] to-[var(--color-iron-man-crimson)] text-[var(--color-reactor-white)] rounded-full shadow-lg flex items-center justify-center"
         >
-          {open ? <RxCross2 size={24}/> : <MdOutlineWidgets size={24} />}
+          {open ? <RxCross2 size={24} /> : <MdOutlineWidgets size={24} />}
         </button>
 
         <AnimatePresence>
@@ -57,7 +57,7 @@ const Sidebar = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
-              className="mt-2 p-3 rounded-lg bg-white dark:bg-zinc-900 shadow-xl flex flex-col gap-4"
+              className="mt-2 p-3 rounded-lg bg-[var(--color-bg-card)] shadow-xl flex flex-col gap-4 border border-[var(--color-border-subtle)]"
             >
               {socialLinks.map((item, index) => (
                 <a
@@ -65,7 +65,7 @@ const Sidebar = () => {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-violet-700 hover:scale-110 transition"
+                  className="text-[var(--color-arc-reactor-blue)] hover:scale-110 transition"
                 >
                   {item.icon}
                 </a>
