@@ -66,27 +66,32 @@ export default function App() {
   }, [menuOpen]);
 
   return (
-    <div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white scroll-smooth overflow-x-hidden">
+    <div className="bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] scroll-smooth overflow-x-hidden">
+      {/* HUD Scan Line - shows on scroll */}
+      {scrollY > 100 && (
+        <div className="hud-line" aria-hidden="true" />
+      )}
+
       {/* Navbar */}
       <motion.header
-        className="fixed top-0 w-full z-50 shadow-2xl transition-all duration-300"
+        className="fixed top-0 w-full z-50 transition-all duration-300 border-b border-[var(--color-border-subtle)]"
         style={{
           backdropFilter: 'blur(20px)',
           backgroundColor: scrollY > 50
-            ? 'rgba(255, 255, 255, 0.9)'
-            : 'rgba(255, 255, 255, 0.8)',
+            ? 'rgba(23, 27, 34, 0.9)'
+            : 'rgba(23, 27, 34, 0.8)',
         }}
         animate={{
           backgroundColor: isDark
             ? scrollY > 50
-              ? 'rgba(24, 24, 27, 0.95)'
-              : 'rgba(24, 24, 27, 0.8)'
+              ? 'rgba(23, 27, 34, 0.95)'
+              : 'rgba(23, 27, 34, 0.8)'
             : scrollY > 50
-              ? 'rgba(255, 255, 255, 0.95)'
-              : 'rgba(255, 255, 255, 0.8)',
+              ? 'rgba(245, 247, 250, 0.95)'
+              : 'rgba(245, 247, 250, 0.8)',
           borderColor: scrollY > 50
-            ? isDark ? 'rgba(63, 63, 70, 0.8)' : 'rgba(228, 228, 231, 0.8)'
-            : isDark ? 'rgba(63, 63, 70, 0.3)' : 'rgba(228, 228, 231, 0.3)'
+            ? 'rgba(167, 173, 180, 0.4)'
+            : 'rgba(167, 173, 180, 0.2)'
         }}
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center h-16 px-4 sm:px-6 lg:px-8">
@@ -100,11 +105,11 @@ export default function App() {
               <img
                 src={ProfilePic}
                 alt="Profile"
-                className="w-10 h-10 rounded-lg border-2 border-violet-500 shadow-lg"
+                className="w-10 h-10 rounded-lg border-2 border-[var(--color-armor-red)] shadow-lg"
               />
             </div>
             <a href="#home" className="group">
-              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[var(--color-armor-red)] via-[var(--color-iron-man-crimson)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
                 Jagadeesh Chakali
               </h1>
             </a>
@@ -116,7 +121,7 @@ export default function App() {
               <motion.a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                className="relative py-2 px-4 text-zinc-700 dark:text-zinc-300 hover:text-violet-600 dark:hover:text-violet-400 font-medium transition-all duration-300 rounded-lg group"
+                className="relative py-2 px-4 text-[var(--color-text-secondary)] hover:text-[var(--color-arc-reactor-blue)] font-medium transition-all duration-300 rounded-lg group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 initial={{ opacity: 0, y: -20 }}
@@ -124,7 +129,7 @@ export default function App() {
                 transition={{ delay: index * 0.1 }}
               >
                 {item}
-                <span className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-violet-600 to-purple-600 group-hover:w-8 transition-all duration-300 rounded-full"></span>
+                <span className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-[var(--color-arc-reactor-blue)] group-hover:w-8 transition-all duration-300 rounded-full"></span>
               </motion.a>
             ))}
           </nav>
@@ -134,7 +139,7 @@ export default function App() {
             {/* Theme Toggle */}
             <motion.button
               onClick={() => setIsDark((prev) => !prev)}
-              className="hidden md:flex items-center justify-center w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 transition-all duration-300 group"
+              className="hidden md:flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--color-bg-card)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border-subtle)] transition-all duration-300 group"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle theme"
@@ -148,7 +153,7 @@ export default function App() {
                     exit={{ rotate: 90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <BiSun className="w-5 h-5 text-amber-500" />
+                    <BiSun className="w-5 h-5 text-[var(--color-arc-reactor-blue)]" />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -158,7 +163,7 @@ export default function App() {
                     exit={{ rotate: -90, opacity: 0 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <BiMoon className="w-5 h-5 text-violet-600" />
+                    <BiMoon className="w-5 h-5 text-[var(--color-arc-reactor-blue)]" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -166,7 +171,7 @@ export default function App() {
 
             {/* Mobile Menu Toggle */}
             <motion.button
-              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 transition-all duration-300 mobile-menu"
+              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[var(--color-bg-card)] hover:bg-[var(--color-bg-hover)] border border-[var(--color-border-subtle)] transition-all duration-300 mobile-menu"
               onClick={() => setMenuOpen(!menuOpen)}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -176,7 +181,7 @@ export default function App() {
                 animate={{ rotate: menuOpen ? 90 : 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <BsList className="w-5 h-5 text-zinc-700 dark:text-zinc-300" />
+                <BsList className="w-5 h-5 text-[var(--color-text-secondary)]" />
               </motion.div>
             </motion.button>
           </div>
@@ -191,7 +196,7 @@ export default function App() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-black/20 backdrop-blur-sm md:hidden"
+                className="fixed inset-0 bg-[var(--color-obsidian-black)]/20 backdrop-blur-sm md:hidden"
                 onClick={() => setMenuOpen(false)}
               />
 
@@ -201,7 +206,7 @@ export default function App() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -20 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="absolute right-4 top-20 w-64 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-2xl shadow-xl border border-zinc-200/50 dark:border-zinc-700/50 overflow-hidden mobile-menu"
+                className="absolute right-4 top-20 w-64 bg-[var(--color-bg-card)]/95 backdrop-blur-xl rounded-2xl shadow-xl border border-[var(--color-border-subtle)] overflow-hidden mobile-menu"
               >
                 <div className="py-2">
                   {navItems.map((item, index) => (
@@ -209,35 +214,35 @@ export default function App() {
                       key={item}
                       href={`#${item.toLowerCase()}`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center px-4 py-3 text-zinc-700 dark:text-zinc-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:text-violet-600 dark:hover:text-violet-400 font-medium transition-all duration-200"
+                      className="flex items-center px-4 py-3 text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-arc-reactor-blue)] font-medium transition-all duration-200"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}
                       whileHover={{ x: 4 }}
                     >
-                      <span className="w-2 h-2 bg-violet-500 rounded-full mr-3 opacity-60"></span>
+                      <span className="w-2 h-2 bg-[var(--color-arc-reactor-blue)] rounded-full mr-3 opacity-60"></span>
                       {item}
                     </motion.a>
                   ))}
 
-                  <div className="mx-4 my-2 h-px bg-zinc-200 dark:bg-zinc-700"></div>
+                  <div className="mx-4 my-2 h-px bg-[var(--color-border-subtle)]"></div>
 
                   <motion.button
                     onClick={() => {
                       setIsDark((prev) => !prev);
                       setMenuOpen(false);
                     }}
-                    className="flex items-center w-full px-4 py-3 text-zinc-700 dark:text-zinc-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:text-violet-600 dark:hover:text-violet-400 font-medium transition-all duration-200"
+                    className="flex items-center w-full px-4 py-3 text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-arc-reactor-blue)] font-medium transition-all duration-200"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.2 }}
                     whileHover={{ x: 4 }}
                   >
-                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 mr-3">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--color-bg-hover)] mr-3">
                       {isDark ? (
-                        <BiSun className="w-4 h-4 text-amber-500" />
+                        <BiSun className="w-4 h-4 text-[var(--color-arc-reactor-blue)]" />
                       ) : (
-                        <BiMoon className="w-4 h-4 text-violet-600" />
+                        <BiMoon className="w-4 h-4 text-[var(--color-arc-reactor-blue)]" />
                       )}
                     </div>
                     <span>{isDark ? "Light Mode" : "Dark Mode"}</span>
@@ -269,7 +274,7 @@ export default function App() {
         {showScrollTop && (
           <motion.button
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center"
+            className="fixed bottom-6 right-6 z-40 w-12 h-12 bg-gradient-to-r from-[var(--color-armor-red)] to-[var(--color-iron-man-crimson)] hover:from-[var(--color-iron-man-crimson)] hover:to-[var(--color-armor-red)] text-[var(--color-reactor-white)] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center"
             initial={{ opacity: 0, scale: 0, y: 100 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0, y: 100 }}
