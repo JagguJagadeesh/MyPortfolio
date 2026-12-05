@@ -19,20 +19,20 @@ export default function HeroSection() {
       className="relative min-h-screen flex flex-col-reverse lg:flex-row items-center justify-center gap-12 px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:text-left overflow-hidden"
     >
       <div className="absolute inset-0 -z-10">
-        {/* Floating particles */}
+        {/* Floating particles - Arc Reactor Blue */}
         {[...Array(8)].map((_, i) => {
           const { left, top, duration, delay } = particleData[i];
           return (
             <motion.div
               key={i}
-              className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
+              className="absolute w-2 h-2 bg-[var(--color-arc-reactor-blue)]/30 rounded-full"
               style={{
                 left: `${left}%`,
                 top: `${top}%`,
               }}
               animate={{
                 y: [0, -30, 0],
-                opacity: [0.3, 0.8, 0.3],
+                opacity: [0.2, 0.6, 0.2],
               }}
               transition={{
                 duration,
@@ -58,8 +58,8 @@ export default function HeroSection() {
           className="mb-8"
         >
           <h1 className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold mb-6 leading-tight">
-            <span className="block mb-2 text-zinc-800 dark:text-zinc-200">HEY,&nbsp;I&#39;M</span>
-            <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+            <span className="block mb-2 text-[var(--color-text-primary)]">HEY,&nbsp;I&#39;M</span>
+            <span className="bg-gradient-to-r from-[var(--color-metallic-gold)] via-[var(--color-armor-gold)] to-[var(--color-metallic-gold)] bg-clip-text text-transparent">
               <Typewriter
                 words={roles}
                 loop
@@ -77,10 +77,10 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="text-lg sm:text-xl lg:text-2xl mb-10 text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl"
+          className="text-lg sm:text-xl lg:text-2xl mb-10 text-[var(--color-text-secondary)] leading-relaxed max-w-3xl"
         >
-          <span className="font-semibold text-violet-600 dark:text-violet-400">MERN Stack Developer</span> and Computer Engineering Student crafting
-          <span className="text-violet-600 dark:text-violet-400 font-semibold"> fast, responsive, and modern </span>
+          <span className="font-semibold text-[var(--color-armor-red)]">MERN Stack Developer</span> and Computer Engineering Student crafting
+          <span className="text-[var(--color-armor-red)] font-semibold"> fast, responsive, and modern </span>
           web applications that make a difference.
         </motion.p>
 
