@@ -27,19 +27,23 @@ const Contact = () => {
     resolver: zodResolver(schema),
   });
 
-  const notifySuccess = () => toast.success("Message sent successfully! 🚀", { 
-    position: window.innerWidth < 768 ? "top-center" : "bottom-center",
-    autoClose: 3000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-  });
-  
-  const notifyFail = () => toast.error("Message failed. Please try again.", { 
-    position: window.innerWidth < 768 ? "top-center" : "bottom-center",
-    autoClose: 4000,
-  });
+  const notifySuccess = useCallback(() => {
+    toast.success("Message sent successfully! 🚀", {
+      position: window.innerWidth < 768 ? "top-center" : "bottom-center",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+    });
+  }, []);
+
+  const notifyFail = useCallback(() => {
+    toast.error("Message failed. Please try again.", {
+      position: window.innerWidth < 768 ? "top-center" : "bottom-center",
+      autoClose: 4000,
+    });
+  }, []);
 
   const sendEmail = useCallback(async () => {
     setIsSubmitting(true);

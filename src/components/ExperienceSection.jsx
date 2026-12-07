@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaBuilding, FaCalendarAlt, FaMapMarkerAlt, FaCode } from "react-icons/fa";
+import { FaCalendarAlt, FaMapMarkerAlt, FaCode } from "react-icons/fa";
 import { profile } from "../data/profile";
 
 export default function ExperienceSection() {

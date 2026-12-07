@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
-import { createContext, useContext } from "react";
+import { useContext } from "react";
 import HeroImage from "../assets/myimage.png";
-
-// Create a context for modal state (add this to your app)
-export const ModalContext = createContext();
+import { ModalContext } from "./ModalContext.jsx";
 
 const HeroImageCard = () => {
     const modalContext = useContext(ModalContext);

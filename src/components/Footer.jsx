@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaHeart } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
 import { SlSocialLinkedin } from 'react-icons/sl';
 import { SiLeetcode } from 'react-icons/si';
 import { FaXTwitter } from 'react-icons/fa6';
