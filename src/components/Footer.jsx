@@ -12,10 +12,16 @@ const Footer = () => {
   const { name, tagline, socialLinks } = profile;
 
   return (
-    <footer className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 text-white border-t border-zinc-700 dark:border-zinc-800">
-      <div className="max-w-6xl mx-auto px-4 py-12">
+    <footer className="footer relative">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 grid-pattern opacity-20" />
+
+      <div className="max-w-6xl mx-auto px-4 relative">
+        {/* Top Border */}
+        <div className="w-full h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent mb-8" />
+
         {/* Main Content */}
-        <div className="text-center space-y-6">
+        <div className="text-center space-y-8">
           {/* Name & Title */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -23,10 +29,10 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent mb-2">
+            <h3 className="text-2xl sm:text-3xl font-bold mb-2 hero-gradient-text">
               {name}
             </h3>
-            <p className="text-zinc-400">{tagline}</p>
+            <p className="text-text-secondary">{tagline}</p>
           </motion.div>
 
           {/* Social Links */}
@@ -35,7 +41,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
-            className="flex justify-center gap-6"
+            className="flex justify-center gap-4"
           >
             {socialLinks.map((social, index) => {
               let IconComponent;
@@ -49,31 +55,74 @@ const Footer = () => {
                 default: IconComponent = FiGithub;
               }
               return (
-                <a
+                <motion.a
                   key={index}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-400 hover:text-violet-400 hover:bg-zinc-700 transition-all duration-300 group"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.08, type: "spring", stiffness: 300 }}
+                  whileHover={{ scale: 1.15, y: -2 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="w-10 h-10 bg-surface-elevated border border-border rounded-xl flex items-center justify-center text-text-muted
+                             hover:text-accent hover:border-accent hover:bg-accent-primary-light
+                             dark:hover:bg-accent-primary-light
+                             transition-all duration-300"
                   aria-label={social.label}
                 >
-                  <IconComponent className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                </a>
+                  <IconComponent size={20} />
+                </motion.a>
               );
             })}
           </motion.div>
 
-          {/* Copyright */}
+          {/* Divider */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="w-full h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
+          />
+
+          {/* Bottom Info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
             viewport={{ once: true }}
-            className="text-zinc-500 text-sm"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-text-muted text-sm font-mono"
           >
-            <p>
-              © {currentYear} {name}. Built with{' '}
-              <span className="text-violet-500">&hearts;</span> and React.
+            <div className="flex items-center gap-4 flex-wrap justify-center">
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link hover:text-accent"
+              >
+                Resume
+              </a>
+              <span className="text-text-muted">•</span>
+              <a
+                href="mailto:{profile.email}"
+                className="footer-link hover:text-accent"
+              >
+                {profile.email}
+              </a>
+              <span className="text-text-muted">•</span>
+              <a
+                href={profile.portfolio}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link hover:text-accent"
+              >
+                Portfolio
+              </a>
+            </div>
+
+            <p className="text-text-muted">
+              © {currentYear} {name}. Built with React & Tailwind CSS.
             </p>
           </motion.div>
         </div>

@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { FaTrophy, FaCalendarAlt, FaUsers, FaCode } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi";
 import { profile } from "../data/profile";
 
 export default function AchievementsSection() {
@@ -13,10 +12,10 @@ export default function AchievementsSection() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <section id="achievements" className="py-20 dark:bg-zinc-950 relative overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute top-10 left-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+      <section id="achievements" className="section bg-surface relative overflow-hidden">
+        {/* Background Accents */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-gold/5 via-transparent to-accent-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-accent-primary/5 via-transparent to-gold/5 rounded-full blur-3xl" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Header */}
@@ -25,73 +24,74 @@ export default function AchievementsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="section-header"
           >
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <HiSparkles className="text-3xl text-violet-600" />
-              <h2 className="text-4xl sm:text-5xl font-bold">
-                <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
-                  Achievements
-                </span>
-              </h2>
-              <HiSparkles className="text-3xl text-violet-600" />
-            </div>
-            <div className="w-24 h-1 bg-gradient-to-r from-violet-600 to-purple-600 mx-auto rounded-full mb-6"></div>
+            <span className="badge badge-gold font-mono text-xs mb-4">ACHIEVEMENTS.LOG</span>
+            <h2 className="section-title">Achievements</h2>
+            <div className="section-divider" />
+            <p className="section-description">
+              Milestones and recognitions from my journey as a developer.
+            </p>
           </motion.div>
 
           {/* Achievements Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {achievements.map((item, index) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
+                transition={{ duration: 0.6, delay: index * 0.15 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="group relative bg-white/80 dark:bg-zinc-800/80 backdrop-blur-sm rounded-3xl shadow-lg hover:shadow-2xl border border-zinc-200/50 dark:border-zinc-700/50 overflow-hidden transition-all duration-500"
+                whileHover={{ y: -8 }}
+                className="card card-featured group relative overflow-hidden"
               >
                 {/* Achievement Badge */}
                 <div className="absolute top-4 right-4 z-10">
-                  <div className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
+                  <div className="badge badge-gold font-bold flex items-center gap-1">
                     <FaTrophy className="text-xs" />
                     {item.position}
                   </div>
                 </div>
 
                 {/* Image Section */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative aspect-video overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-bg/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                  {/* Overlay Content */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="flex items-center gap-2 text-sm">
-                      <FaCalendarAlt />
-                      <span>{item.date}</span>
-                      <span className="mx-2">•</span>
-                      <span>{item.category}</span>
+                  {/* Overlay Meta */}
+                  <div className="absolute bottom-4 left-4 right-4 text-text-secondary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-mono">
+                      <span className="flex items-center gap-1">
+                        <FaCalendarAlt className="w-3 h-3 text-gold" />
+                        {item.date}
+                      </span>
+                      <span className="text-text-muted">•</span>
+                      <span className="flex items-center gap-1">
+                        <FaCode className="w-3 h-3 text-accent" />
+                        {item.category}
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Content Section */}
-                <div className="p-6 space-y-4">
+                <div className="p-5 space-y-4">
                   <div>
-                    <h3 className="text-xl font-bold text-zinc-800 dark:text-zinc-200 mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors duration-300">
+                    <h3 className="text-lg font-semibold text-text-primary mb-1 group-hover:text-accent transition-colors duration-300">
                       {item.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 mb-3">
-                      <FaUsers />
+                    <div className="flex items-center gap-2 text-text-muted text-sm">
+                      <FaUsers className="w-4 h-4 text-gold" />
                       <span>{item.organization}</span>
                     </div>
                   </div>
 
-                  <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {item.description.length > 120
                       ? `${item.description.substring(0, 120)}...`
                       : item.description}
@@ -99,54 +99,51 @@ export default function AchievementsSection() {
 
                   {/* Skills Tags */}
                   <div className="flex flex-wrap gap-2">
-                    {item.skills.slice(0, 3).map((skill, skillIndex) => (
+                    {item.skills.slice(0, 4).map((skill, skillIndex) => (
                       <span
                         key={skillIndex}
-                        className="px-3 py-1 text-xs font-medium bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-full"
+                        className="badge badge-primary text-xs"
                       >
                         {skill}
                       </span>
                     ))}
-                    {item.skills.length > 3 && (
-                      <span className="px-3 py-1 text-xs font-medium bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-400 rounded-full">
-                        +{item.skills.length - 3} more
+                    {item.skills.length > 4 && (
+                      <span className="badge text-xs bg-border text-text-muted">
+                        +{item.skills.length - 4} more
                       </span>
                     )}
                   </div>
 
-                  {/* Achievement Stats */}
-                  <div className="pt-4 border-t border-zinc-200 dark:border-zinc-700">
-                    <div className="flex items-center justify-between text-sm">
-                      <div className="flex items-center gap-1 text-violet-600 dark:text-violet-400">
-                        <FaCode />
-                        <span className="font-medium">Tech Event</span>
-                      </div>
-                      <div className="text-zinc-500 dark:text-zinc-400">
-                        {item.date}
-                      </div>
+                  {/* Footer Meta */}
+                  <div className="pt-3 border-t border-border flex items-center justify-between text-sm">
+                    <div className="flex items-center gap-1 text-accent">
+                      <FaCode className="w-3 h-3" />
+                      <span className="font-medium font-mono">Tech Event</span>
+                    </div>
+                    <div className="text-text-muted font-mono">
+                      {item.date}
                     </div>
                   </div>
                 </div>
-
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-500/0 via-purple-500/0 to-indigo-500/0 group-hover:from-violet-500/5 group-hover:via-purple-500/0 group-hover:to-indigo-500/5 transition-all duration-500 pointer-events-none"></div>
               </motion.div>
             ))}
           </div>
 
-          {/* Add Achievement CTA */}
+          {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
-            className="text-center mt-16"
+            className="text-center mt-12"
           >
-            <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-100 to-purple-100 dark:from-violet-900/20 dark:to-purple-900/20 rounded-2xl border border-violet-200 dark:border-violet-800">
-              <div className="text-2xl">🎯</div>
+            <div className="inline-flex items-center gap-3 px-6 py-4 card card-featured">
+              <div className="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center text-gold text-xl">
+                <FaTrophy />
+              </div>
               <div className="text-left">
-                <p className="text-violet-800 dark:text-violet-300 font-semibold">More achievements coming soon!</p>
-                <p className="text-violet-600 dark:text-violet-400 text-sm">Stay tuned for more milestones</p>
+                <p className="text-text-primary font-semibold">More achievements coming soon!</p>
+                <p className="text-text-muted text-sm">Stay tuned for more milestones</p>
               </div>
             </div>
           </motion.div>
