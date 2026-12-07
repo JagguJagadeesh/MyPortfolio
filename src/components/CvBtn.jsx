@@ -1,19 +1,19 @@
 import { motion } from "framer-motion";
-// import { FaEye, FaDownload } from 'react-icons/fa';
-import Cv from '/JAGADEESH_CHAKALI_RESUME.pdf';
+import { profile } from "../data/profile";
 
 const CvBtn = () => {
+  const { resume, name } = profile;
+
   const handleDownload = (e) => {
     e.preventDefault();
     const link = document.createElement('a');
-    link.href = Cv;
-    link.download = 'JAGADEESH_CHAKALI_RESUME.pdf';
+    link.href = resume;
+    link.download = `${name.replace(/\s+/g, '_')}_Resume.pdf`;
     link.click();
-    // Optional: Add toast success
   };
 
   const handlePreview = () => {
-    window.open(Cv, '_blank', 'noopener,noreferrer');
+    window.open(resume, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -25,7 +25,6 @@ const CvBtn = () => {
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.98 }}
       >
-        {/* <FaEye className="mr-3 w-5 h-5 group-hover:animate-pulse" /> */}
         <span>View Resume</span>
         {/* Shimmer overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-shimmer" />
@@ -38,7 +37,6 @@ const CvBtn = () => {
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.98 }}
       >
-        {/* <FaDownload className="mr-3 w-5 h-5 group-hover:rotate-180 transition-transform duration-500" /> */}
         Download CV
       </motion.button>
     </div>

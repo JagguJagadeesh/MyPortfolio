@@ -1,8 +1,15 @@
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope, FaHeart } from 'react-icons/fa';
+import { FaEnvelope, FaHeart } from 'react-icons/fa';
+import { SlSocialLinkedin } from 'react-icons/sl';
+import { SiLeetcode } from 'react-icons/si';
+import { FaXTwitter } from 'react-icons/fa6';
+import { FiGithub } from 'react-icons/fi';
+import { MdOutlineWidgets } from 'react-icons/md';
+import { profile } from "../data/profile";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { name, tagline, socialLinks } = profile;
 
   return (
     <footer className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950 text-white border-t border-zinc-700 dark:border-zinc-800">
@@ -17,9 +24,9 @@ const Footer = () => {
             viewport={{ once: true }}
           >
             <h3 className="text-2xl font-bold bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent mb-2">
-              Jagadeesh Chakali
+              {name}
             </h3>
-            <p className="text-zinc-400">Full Stack Developer & Problem Solver</p>
+            <p className="text-zinc-400">{tagline}</p>
           </motion.div>
 
           {/* Social Links */}
@@ -30,27 +37,31 @@ const Footer = () => {
             viewport={{ once: true }}
             className="flex justify-center gap-6"
           >
-            {[
-              { icon: FaGithub, href: "https://github.com/JagguJagadeesh", label: "GitHub" },
-              { icon: FaLinkedin, href: "https://linkedin.com/in/jagadeesh15", label: "LinkedIn" },
-              { icon: FaTwitter, href: "https://twitter.com", label: "Twitter" }, // Replace if you have an actual Twitter
-              { icon: FaEnvelope, href: "mailto:jaggujagadeesh447@gmail.com", label: "Email" }
-            ].map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 bg-zinc-800 dark:bg-zinc-900 hover:bg-violet-600 dark:hover:bg-violet-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg"
-                aria-label={social.label}
-              >
-                <social.icon className="text-lg" />
-              </a>
-            ))}
+            {socialLinks.map((social, index) => {
+              let IconComponent;
+              switch (social.icon) {
+                case 'FiGithub': IconComponent = FiGithub; break;
+                case 'SlSocialLinkedin': IconComponent = SlSocialLinkedin; break;
+                case 'FaXTwitter': IconComponent = FaXTwitter; break;
+                case 'SiLeetcode': IconComponent = SiLeetcode; break;
+                case 'FaEnvelope': IconComponent = FaEnvelope; break;
+                case 'MdOutlineWidgets': IconComponent = MdOutlineWidgets; break;
+                default: IconComponent = FiGithub;
+              }
+              return (
+                <a
+                  key={index}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-400 hover:text-violet-400 hover:bg-zinc-700 transition-all duration-300 group"
+                  aria-label={social.label}
+                >
+                  <IconComponent className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                </a>
+              );
+            })}
           </motion.div>
-
-          {/* Divider */}
-          <div className="w-24 h-px bg-gradient-to-r from-transparent via-violet-500 to-transparent mx-auto"></div>
 
           {/* Copyright */}
           <motion.div
@@ -58,15 +69,11 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
-            className="text-zinc-400 text-sm"
+            className="text-zinc-500 text-sm"
           >
-            <p className="flex items-center justify-center gap-2 flex-wrap text-center">
-              © {currentYear} <span className="font-semibold text-violet-400">Jagadeesh Chakali</span>
-              <span className="flex items-center gap-1">
-                Made with <FaHeart className="text-red-500 text-xs animate-pulse" /> using
-              </span>
-              <span className="font-medium text-blue-400">React</span> &
-              <span className="font-medium text-cyan-400">TailwindCSS</span>
+            <p>
+              © {currentYear} {name}. Built with{' '}
+              <span className="text-violet-500">&hearts;</span> and React.
             </p>
           </motion.div>
         </div>

@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import AboutImage from '../assets/aboutImg.png';
+import { profile } from "../data/profile";
 
 export default function AboutSection() {
+  const { name, summary } = profile;
+
   return (
     <section id="about" className="py-20 px-6 bg-white dark:bg-zinc-950">
       <div className="max-w-5xl mx-auto">
@@ -34,7 +37,7 @@ export default function AboutSection() {
             <div className="relative aspect-square rounded-2xl bg-gradient-to-br from-violet-600 to-violet-700 overflow-hidden">
               <img
                 src={AboutImage}
-                alt="Jagadeesh Chakali"
+                alt={name}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -49,12 +52,8 @@ export default function AboutSection() {
             className="md:col-span-3 space-y-6"
           >
             <div>
-              <p>
-                I&#39;m Jagadeesh Chakali, a full-stack developer specializing in React and Node.js. I&#39;ve developed
-                multiple web applications including FocusMate and StayFinder, and placed 2nd at the GDSC Hackathon
-                competing against 30+ teams. I&#39;m passionate about creating user-friendly applications and constantly
-                learning new technologies to stay ahead in the ever-evolving world of web development.
-
+              <p className="text-zinc-700 dark:text-zinc-300 leading-relaxed text-lg">
+                {summary}
               </p>
             </div>
 

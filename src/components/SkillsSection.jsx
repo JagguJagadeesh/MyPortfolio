@@ -1,25 +1,19 @@
 import { motion } from "framer-motion";
+import { profile } from "../data/profile";
 
-const skills = [
-  {
-    title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
-  },
-  {
-    title: "Backend",
-    items: ["Node.js", "Express.js", "Python", "Java"],
-  },
-  {
-    title: "Database & ORM",
-    items: ["MongoDB", "PostgreSQL", "Prisma"],
-  },
-  {
-    title: "Tools & State Management",
-    items: ["Git", "Redux", "Zustand", "VS Code"],
-  },
+const skillCategories = [
+  { key: "languages", title: "Languages", icon: "💻" },
+  { key: "frontend", title: "Frontend", icon: "🎨" },
+  { key: "backend", title: "Backend", icon: "⚙️" },
+  { key: "databases", title: "Databases", icon: "🗄️" },
+  { key: "deployment", title: "Deployment & Tools", icon: "☁️" },
+  { key: "automation", title: "Automation & AI", icon: "🤖" },
+  { key: "fundamentals", title: "Fundamentals", icon: "📚" },
 ];
 
 export default function SkillsSection() {
+  const { skills } = profile;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -27,7 +21,7 @@ export default function SkillsSection() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
     >
-      <section className="py-20 bg-white dark:bg-zinc-950">
+      <section id="skills" className="py-20 bg-white dark:bg-zinc-950">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-14">
@@ -42,36 +36,47 @@ export default function SkillsSection() {
 
           {/* Skills */}
           <div className="space-y-10">
-            {skills.map((group, i) => (
-              <motion.div
-                key={group.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8"
-              >
-                <h3 className="text-xl font-semibold text-zinc-800 dark:text-zinc-200 mb-5">
-                  {group.title}
-                </h3>
+            {skillCategories.map((category, i) => {
+              const items = skills[category.key] || [];
+              if (items.length === 0) return null;
 
-                <div className="flex flex-wrap gap-3">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-4 py-2 rounded-lg text-sm sm:text-base font-medium
-                                 bg-zinc-100 dark:bg-zinc-900
-                                 text-zinc-800 dark:text-zinc-200
-                                 border border-zinc-200 dark:border-zinc-800
-                                 hover:border-violet-500 hover:text-violet-600
-                                 transition"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
+              return (
+                <motion.div
+                  key={category.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  className="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8"
+                >
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="text-2xl">{category.icon}</span>
+                    <h3 className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
+                      {category.title}
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3">
+                    {items.map((skill, skillIndex) => (
+                      <motion.span
+                        key={skillIndex}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.1 + skillIndex * 0.02 }}
+                        className="px-4 py-2 rounded-lg text-sm sm:text-base font-medium
+                                   bg-zinc-100 dark:bg-zinc-900
+                                   text-zinc-800 dark:text-zinc-200
+                                   border border-zinc-200 dark:border-zinc-800
+                                   hover:border-violet-500 hover:text-violet-600
+                                   transition"
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

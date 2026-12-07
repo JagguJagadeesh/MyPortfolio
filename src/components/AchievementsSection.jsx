@@ -1,22 +1,11 @@
 import { motion } from "framer-motion";
 import { FaTrophy, FaCalendarAlt, FaUsers, FaCode } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi";
-import HackathonImg from "../assets/gdsc.jpeg";
-
-const achievements = [
-  {
-    title: "GDSC Hackathon – 2nd Place",
-    description: "Happy to announce our team's success in securing 2nd place at the college GDSC hackathon! Collaborative coding and determination led us to this achievement. Thank you GDSC GPCET for organizing this program!",
-    image: HackathonImg,
-    date: "2024",
-    category: "Hackathon",
-    position: "2nd Place",
-    organization: "GDSC GPCET",
-    skills: ["React", "Node.js", "Team Work", "Problem Solving"]
-  },
-];
+import { profile } from "../data/profile";
 
 export default function AchievementsSection() {
+  const { achievements } = profile;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -54,7 +43,7 @@ export default function AchievementsSection() {
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
             {achievements.map((item, index) => (
               <motion.div
-                key={index}
+                key={item.id}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}

@@ -8,14 +8,14 @@ import { BiMoon, BiSun } from "react-icons/bi";
 import { FaArrowUp } from "react-icons/fa6";
 
 import ProfilePic from "./assets/jaggu-logo.png";
-
-const navItems = ["Home", "About", "Projects", "Contact"];
+import { navItems } from "./data/profile";
 
 const Hero = lazy(() => import("./components/HeroSection.jsx"));
 const About = lazy(() => import("./components/AboutSection.jsx"));
+const Experience = lazy(() => import("./components/ExperienceSection.jsx"));
 const Projects = lazy(() => import("./components/ProjectsSection.jsx"));
 const Skills = lazy(() => import("./components/SkillsSection.jsx"));
-const Achievements = lazy(() => import("./components/AchievementsSection.jsx"));
+const Education = lazy(() => import("./components/EducationSection.jsx"));
 const Contact = lazy(() => import("./components/ContactSection.jsx"));
 
 export default function App() {
@@ -26,7 +26,9 @@ export default function App() {
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === "undefined") return false;
     const storedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const prefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)",
+    ).matches;
     return storedTheme === "dark" || (!storedTheme && prefersDark);
   });
 
@@ -51,18 +53,18 @@ export default function App() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (menuOpen && !event.target.closest('.mobile-menu')) {
+      if (menuOpen && !event.target.closest(".mobile-menu")) {
         setMenuOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [menuOpen]);
 
   return (
@@ -71,22 +73,28 @@ export default function App() {
       <motion.header
         className="fixed top-0 w-full z-50 shadow-2xl transition-all duration-300"
         style={{
-          backdropFilter: 'blur(20px)',
-          backgroundColor: scrollY > 50
-            ? 'rgba(255, 255, 255, 0.9)'
-            : 'rgba(255, 255, 255, 0.8)',
+          backdropFilter: "blur(20px)",
+          backgroundColor:
+            scrollY > 50
+              ? "rgba(255, 255, 255, 0.9)"
+              : "rgba(255, 255, 255, 0.8)",
         }}
         animate={{
           backgroundColor: isDark
             ? scrollY > 50
-              ? 'rgba(24, 24, 27, 0.95)'
-              : 'rgba(24, 24, 27, 0.8)'
+              ? "rgba(24, 24, 27, 0.95)"
+              : "rgba(24, 24, 27, 0.8)"
             : scrollY > 50
-              ? 'rgba(255, 255, 255, 0.95)'
-              : 'rgba(255, 255, 255, 0.8)',
-          borderColor: scrollY > 50
-            ? isDark ? 'rgba(63, 63, 70, 0.8)' : 'rgba(228, 228, 231, 0.8)'
-            : isDark ? 'rgba(63, 63, 70, 0.3)' : 'rgba(228, 228, 231, 0.3)'
+              ? "rgba(255, 255, 255, 0.95)"
+              : "rgba(255, 255, 255, 0.8)",
+          borderColor:
+            scrollY > 50
+              ? isDark
+                ? "rgba(63, 63, 70, 0.8)"
+                : "rgba(228, 228, 231, 0.8)"
+              : isDark
+                ? "rgba(63, 63, 70, 0.3)"
+                : "rgba(228, 228, 231, 0.3)",
         }}
       >
         <div className="max-w-7xl mx-auto flex justify-between items-center h-16 px-4 sm:px-6 lg:px-8">
@@ -252,12 +260,19 @@ export default function App() {
       {/* Enhanced Sidebar */}
       <Sidebar />
 
-      <Suspense fallback={<div className="h-screen flex items-center justify-center">Loading...</div>}>
+      <Suspense
+        fallback={
+          <div className="h-screen flex items-center justify-center">
+            Loading...
+          </div>
+        }
+      >
         <Hero />
         <About />
+        <Experience />
         <Projects />
         <Skills />
-        <Achievements />
+        <Education />
         <Contact />
       </Suspense>
 

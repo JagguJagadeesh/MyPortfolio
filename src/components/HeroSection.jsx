@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 import { Typewriter } from 'react-simple-typewriter';
 import CvBtn from "./CvBtn.jsx";
 import Hero3DCard from "./Hero3DCard.jsx";
-
-const roles = ['JAGADEESH', 'a Coder', 'a Learner', 'an Explorer'];
+import { profile } from "../data/profile";
 
 const particleData = [...Array(8)].map(() => ({
   left: Math.random() * 100,
@@ -13,6 +12,8 @@ const particleData = [...Array(8)].map(() => ({
 }));
 
 export default function HeroSection() {
+  const { roles, title } = profile;
+
   return (
     <section
       id="home"
@@ -79,7 +80,7 @@ export default function HeroSection() {
           transition={{ delay: 0.4, duration: 0.8 }}
           className="text-lg sm:text-xl lg:text-2xl mb-10 text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl"
         >
-          <span className="font-semibold text-violet-600 dark:text-violet-400">MERN Stack Developer</span> and Computer Engineering Student crafting
+          <span className="font-semibold text-violet-600 dark:text-violet-400">{title}</span> crafting
           <span className="text-violet-600 dark:text-violet-400 font-semibold"> fast, responsive, and modern </span>
           web applications that make a difference.
         </motion.p>
