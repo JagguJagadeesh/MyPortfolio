@@ -1,86 +1,132 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useContext } from "react";
 import HeroImage from "../assets/myimage.png";
 import { ModalContext } from "./ModalContext.jsx";
 
 const HeroImageCard = () => {
-    const modalContext = useContext(ModalContext);
-    const isModalOpen = modalContext?.isResumeOpen || false;
+  const modalContext = useContext(ModalContext);
+  const isModalOpen = Boolean(modalContext?.isResumeOpen);
 
-    return (
-        <div className={`relative transition-all duration-300 ${isModalOpen ? 'z-0 opacity-50' : 'z-10'}`}>
-            {/* Main Card */}
+  // Interactive 3D tilt physics tailored for a low-poly 3D portrait
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 220, damping: 20, mass: 0.6 };
+  const rotateX = useSpring(
+    useTransform(mouseY, [-0.5, 0.5], [9, -9]),
+    springConfig,
+  );
+  const rotateY = useSpring(
+    useTransform(mouseX, [-0.5, 0.5], [-10, 10]),
+    springConfig,
+  );
+  const sheenX = useSpring(
+    useTransform(mouseX, [-0.5, 0.5], ["0%", "100%"]),
+    springConfig,
+  );
+  const sheenY = useSpring(
+    useTransform(mouseY, [-0.5, 0.5], ["0%", "100%"]),
+    springConfig,
+  );
+
+  const handlePointerMove = (e) => {
+    if (isModalOpen) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(xPct);
+    mouseY.set(yPct);
+  };
+
+  const handlePointerLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  return (
+    <div
+      style={{ perspective: 1000 }}
+      className={`relative select-none transition-opacity duration-300 ${
+        isModalOpen ? "z-0 opacity-40 pointer-events-none" : "z-10"
+      }`}
+    >
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, y: 18 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{
+          type: "spring",
+          stiffness: 150,
+          damping: 20,
+        }}
+        style={{
+          rotateX: isModalOpen ? 0 : rotateX,
+          rotateY: isModalOpen ? 0 : rotateY,
+          transformStyle: "preserve-3d",
+        }}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="relative group cursor-pointer"
+      >
+        {/* Ambient Dual-Tone Glow (Cyan/Red + Gold) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-3 rounded-3xl blur-2xl opacity-40 group-hover:opacity-85 transition-opacity duration-500"
+          style={{
+            background:
+              "radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--color-accent-primary) 35%, transparent), color-mix(in srgb, var(--color-accent-secondary) 28%, transparent) 55%, transparent 80%)",
+          }}
+        />
+
+        {/* Outer Bezel */}
+        <div
+          className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] rounded-2xl p-[2px] transition-all duration-300"
+          style={{
+            background:
+              "linear-gradient(135deg, var(--color-accent-primary), var(--color-border-strong) 50%, var(--color-accent-secondary))",
+            boxShadow: "var(--shadow-elevated)",
+          }}
+        >
+          {/* Inner 3D Viewport */}
+          <div
+            className="relative w-full h-full rounded-[14px] overflow-hidden"
+            style={{ backgroundColor: "var(--color-surface-elevated)" }}
+          >
+            {/* Low-Poly Avatar Image */}
+            <img
+              src={HeroImage}
+              alt="Jagadeesh Chakali 3D Avatar"
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+            />
+
+            {/* Edge Vignette to Harmonize Lavender Backdrop with Stark Theme */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 42%, transparent 52%, rgba(8, 10, 15, 0.55) 100%)",
+              }}
+            />
+
+            {/* Dynamic Specular Sheen Following Pointer */}
             <motion.div
-                initial={{ opacity: 0, scale: 0.95, rotateX: 15 }}
-                animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-                transition={{
-                    duration: 1.2,
-                    ease: "easeOut",
-                    type: "spring",
-                    stiffness: 120
-                }}
-                whileHover={!isModalOpen ? {
-                    scale: 1.03,
-                    y: -8,
-                    transition: { type: "spring", stiffness: 300, damping: 20 }
-                } : {}} // Disable hover when modal is open
-                className="relative group"
-            >
-                {/* Arc Reactor Core Glow */}
-                <div className="absolute -inset-2 bg-gradient-to-br from-accent-primary/20 via-accent-secondary/10 to-transparent rounded-2xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-float" />
-
-                {/* Image Container - Arc Reactor Style Frame */}
-                <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem] rounded-2xl overflow-hidden">
-                    {/* Outer Frame - Gold Accent */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-gold via-transparent to-accent-primary rounded-2xl p-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                    {/* Inner Frame */}
-                    <div className="absolute inset-1 bg-surface/50 backdrop-blur-sm rounded-xl border border-border/50" />
-
-                    {/* Image */}
-                    <div className="relative w-full h-full bg-surface-elevated rounded-xl overflow-hidden">
-                        <img
-                            src={HeroImage}
-                            alt="Jagadeesh Chakali"
-                            className="w-full h-full object-cover object-top transition-all duration-700 group-hover:scale-105 group-hover:brightness-110"
-                        />
-
-                        {/* Scan Line Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-primary/5 to-transparent animate-scan" />
-
-                        {/* Corner Accents */}
-                        <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-gold/50" />
-                        <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-gold/50" />
-                        <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-gold/50" />
-                        <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-gold/50" />
-                    </div>
-                </div>
-
-                {/* Status Badge - Stark Style */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.8, type: "spring", stiffness: 200 }}
-                    className="absolute -bottom-4 -left-4 bg-surface-elevated border border-border text-text-secondary text-sm font-medium px-4 py-2 rounded-full shadow-lg backdrop-blur-sm"
-                >
-                    <div className="flex items-center gap-2">
-                        <div className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-                        </div>
-                        <span className="font-mono">AVAILABLE FOR HIRE</span>
-                    </div>
-                </motion.div>
-
-                {/* Tech Indicators */}
-                <div className="absolute -bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="badge badge-primary">React</div>
-                    <div className="badge badge-gold">Node.js</div>
-                    <div className="badge badge-primary">TypeScript</div>
-                </div>
-            </motion.div>
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-35 transition-opacity duration-300"
+              style={{
+                background: useTransform(
+                  [sheenX, sheenY],
+                  ([x, y]) =>
+                    `radial-gradient(circle at ${x} ${y}, rgba(255, 255, 255, 0.45), transparent 55%)`,
+                ),
+              }}
+            />
+          </div>
         </div>
-    );
+      </motion.div>
+    </div>
+  );
 };
 
 export default HeroImageCard;

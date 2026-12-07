@@ -788,15 +788,15 @@ p {
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -12px;
-  top: 4px;
+  left: -28px;
+  top: 24px;
   width: 14px;
   height: 14px;
   border-radius: var(--radius-full);
   background: var(--color-surface);
   border: 3px solid var(--color-accent-primary);
   box-shadow:
-    0 0 0 4px var(--color-bg),
+    0 0 0 4px var(--color-surface),
     var(--shadow-glow-primary);
   z-index: 1;
 }

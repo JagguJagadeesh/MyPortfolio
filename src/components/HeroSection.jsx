@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Typewriter } from 'react-simple-typewriter';
+import { Typewriter } from "react-simple-typewriter";
 import CvBtn from "./CvBtn.jsx";
 import Hero3DCard from "./Hero3DCard.jsx";
 import { profile } from "../data/profile";
@@ -64,7 +64,7 @@ export default function HeroSection() {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="max-w-2xl z-10"
+        className="max-w-4xl z-10"
       >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -72,21 +72,16 @@ export default function HeroSection() {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="mb-8"
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-primary-light text-accent text-sm font-medium font-mono mb-6 border border-accent/20">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+          <h1 className=" mb-6 leading-tight">
+            <span className="block mb-2 text-text-primary dark:text-text-primary">
+              HEY, I&apos;M
             </span>
-            ONLINE
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-6 leading-tight">
-            <span className="block mb-2 text-text-primary dark:text-text-primary">HEY, I&apos;M</span>
             <span className="hero-gradient-text">
               <Typewriter
                 words={roles}
                 loop
                 cursor
-                cursorStyle="|"
+                cursorStyle="_"
                 cursorClassName="text-accent animate-pulse"
                 typeSpeed={100}
                 deleteSpeed={60}
@@ -114,29 +109,22 @@ export default function HeroSection() {
           className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start"
         >
           <CvBtn />
-          <a
-            href="#contact"
-            className="btn btn-secondary w-full sm:w-auto"
-          >
+          <a href="#contact" className="btn btn-secondary w-full sm:w-auto">
             Get In Touch
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </svg>
           </a>
-        </motion.div>
-
-        {/* Tech Badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3"
-        >
-          <span className="badge badge-primary">React</span>
-          <span className="badge badge-primary">Node.js</span>
-          <span className="badge badge-primary">TypeScript</span>
-          <span className="badge badge-gold">Full Stack</span>
-          <span className="badge badge-gold">IoT</span>
         </motion.div>
       </motion.div>
 

@@ -1,112 +1,202 @@
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt, FaCode } from "react-icons/fa";
+import {
+  FaMapMarkerAlt,
+  FaCode,
+  FaBriefcase,
+  FaCalendarAlt,
+} from "react-icons/fa";
 import { profile } from "../data/profile";
 
 export default function ExperienceSection() {
-  const { experience } = profile;
+  const experience = profile?.experience || [];
+
+  if (!experience.length) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      viewport={{ once: true }}
+    <section
+      id="experience"
+      className="section bg-surface relative overflow-hidden"
+      aria-labelledby="experience-heading"
     >
-      <section id="experience" className="section bg-surface relative">
-        {/* Background Accent */}
-        <div className="absolute top-0 left-0 w-full h-full max-w-[500px] max-h-[500px] bg-gradient-to-br from-gold/5 via-transparent to-accent-primary/5 rounded-full blur-3xl" />
+      {/* Ambient Background Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-20 w-[520px] h-[520px] rounded-full blur-3xl opacity-45"
+        style={{
+          background:
+            "radial-gradient(circle, color-mix(in srgb, var(--color-accent-secondary) 16%, transparent), color-mix(in srgb, var(--color-accent-primary) 10%, transparent) 55%, transparent 75%)",
+        }}
+      />
 
-        <div className="max-w-4xl mx-auto relative">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="section-header"
+      <div className="max-w-4xl mx-auto relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          viewport={{ once: true, amount: "some" }}
+          className="section-header"
+        >
+          <h2 id="experience-heading" className="section-title">
+            Experience
+          </h2>
+          <div className="section-divider" />
+          <p
+            className="section-description"
+            style={{ color: "var(--color-text-secondary)" }}
           >
-            <span className="badge badge-gold font-mono text-xs mb-4">EXPERIENCE.LOG</span>
-            <h2 className="section-title">Experience</h2>
-            <div className="section-divider" />
-            <p className="section-description">
-              My journey building scalable solutions and leading technical initiatives.
-            </p>
-          </motion.div>
+            My journey building scalable solutions and leading technical
+            initiatives.
+          </p>
+        </motion.div>
 
-          {/* Timeline */}
-          <div className="timeline">
-            {experience.map((job, index) => (
-              <motion.div
-                key={job.id}
-                initial={{ opacity: 0, x: -30 }}
+        {/* Timeline Track */}
+        <div className="timeline">
+          {experience.map((job, index) => {
+            const descriptions = Array.isArray(job.description)
+              ? job.description
+              : [];
+            const technologies = Array.isArray(job.technologies)
+              ? job.technologies
+              : [];
+
+            return (
+              <motion.article
+                key={job.id ?? `${job.company}-${job.role}-${index}`}
+                initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                viewport={{ once: true }}
+                transition={{
+                  duration: 0.55,
+                  delay: Math.min(index * 0.12, 0.36),
+                  ease: "easeOut",
+                }}
+                viewport={{ once: true, amount: "some" }}
                 className="timeline-item"
               >
-                {/* Card */}
-                <div className="card card-hover p-6 sm:p-8">
-                  {/* Header */}
+                {/* Experience Card */}
+                <div className="card p-6 sm:p-8">
+                  {/* Card Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="badge badge-primary font-mono text-xs">{job.type}</span>
-                        <span className="text-text-muted text-sm font-mono">{job.period}</span>
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {job.type && (
+                          <span className="badge badge-primary font-mono text-xs uppercase tracking-wider">
+                            {job.type}
+                          </span>
+                        )}
+                        {job.period && (
+                          <span
+                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono"
+                            style={{ color: "var(--color-text-muted)" }}
+                          >
+                            <FaCalendarAlt
+                              className="w-3.5 h-3.5"
+                              style={{ color: "var(--color-accent-primary)" }}
+                            />
+                            {job.period}
+                          </span>
+                        )}
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-text-primary mb-1">
+
+                      <h3
+                        className="text-xl sm:text-2xl font-bold"
+                        style={{ color: "var(--color-text-primary)" }}
+                      >
                         {job.role}
                       </h3>
-                      <p className="text-gold font-semibold text-lg">{job.company}</p>
+
+                      <p
+                        className="inline-flex items-center gap-2 font-semibold text-base sm:text-lg"
+                        style={{ color: "var(--color-accent-secondary)" }}
+                      >
+                        <FaBriefcase className="w-4 h-4 shrink-0 opacity-85" />
+                        <span>{job.company}</span>
+                      </p>
                     </div>
-                    <div className="flex flex-col items-end sm:items-end text-right gap-2">
-                      <div className="flex items-center gap-1 text-text-muted text-sm">
-                        <FaMapMarkerAlt className="w-4 h-4 text-gold" />
+
+                    {job.location && (
+                      <div
+                        className="flex items-center sm:justify-end gap-1.5 text-xs sm:text-sm font-mono shrink-0"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        <FaMapMarkerAlt
+                          className="w-3.5 h-3.5 shrink-0"
+                          style={{ color: "var(--color-accent-secondary)" }}
+                        />
                         <span>{job.location}</span>
                       </div>
-                    </div>
+                    )}
                   </div>
 
-                  {/* Description */}
-                  <div className="space-y-3 mb-6">
-                    {job.description.map((desc, descIndex) => (
-                      <motion.p
-                        key={descIndex}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.1 + descIndex * 0.05 }}
-                        className="text-text-secondary leading-relaxed relative pl-4 border-l-2 border-border"
-                      >
-                        {desc}
-                      </motion.p>
-                    ))}
-                  </div>
-
-                  {/* Technologies */}
-                  <div className="pt-4 border-t border-border">
-                    <div className="flex items-center gap-2 text-text-muted text-sm mb-3">
-                      <FaCode className="w-4 h-4 text-accent" />
-                      <span className="font-medium text-text-secondary">Technologies:</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {job.technologies.map((tech, techIndex) => (
-                        <motion.span
-                          key={techIndex}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.2 + techIndex * 0.03, type: "spring", stiffness: 300 }}
-                          className="skill-tag"
+                  {/* Role Highlights */}
+                  {descriptions.length > 0 && (
+                    <ul className="space-y-3 mb-6">
+                      {descriptions.map((desc, descIndex) => (
+                        <motion.li
+                          key={descIndex}
+                          initial={{ opacity: 0, x: -10 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: 0.08 + descIndex * 0.05,
+                          }}
+                          viewport={{ once: true, amount: "some" }}
+                          className="text-sm sm:text-base leading-relaxed pl-4"
+                          style={{
+                            color: "var(--color-text-secondary)",
+                            borderLeft: "2px solid var(--color-border-strong)",
+                          }}
                         >
-                          {tech}
-                        </motion.span>
+                          {desc}
+                        </motion.li>
                       ))}
+                    </ul>
+                  )}
+
+                  {/* Tech Stack */}
+                  {technologies.length > 0 && (
+                    <div
+                      className="pt-4"
+                      style={{ borderTop: "1px solid var(--color-border)" }}
+                    >
+                      <div
+                        className="flex items-center gap-2 text-xs sm:text-sm mb-3 font-mono uppercase tracking-wider"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        <FaCode
+                          className="w-4 h-4"
+                          style={{ color: "var(--color-accent-primary)" }}
+                        />
+                        <span style={{ color: "var(--color-text-secondary)" }}>
+                          Stack // Technologies
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {technologies.map((tech, techIndex) => (
+                          <motion.span
+                            key={`${tech}-${techIndex}`}
+                            initial={{ opacity: 0, scale: 0.92 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            transition={{
+                              duration: 0.25,
+                              delay: 0.1 + techIndex * 0.03,
+                            }}
+                            viewport={{ once: true, amount: "some" }}
+                            className="skill-tag font-mono text-xs"
+                          >
+                            {tech}
+                          </motion.span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </motion.article>
+            );
+          })}
         </div>
-      </section>
-    </motion.div>
+      </div>
+    </section>
   );
 }
