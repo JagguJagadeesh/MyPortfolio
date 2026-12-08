@@ -21,7 +21,9 @@ const generateParticles = () => {
 const particleData = generateParticles();
 
 export default function HeroSection() {
-  const { roles, title } = profile;
+  const { roles, title, experience } = profile;
+
+  const currentRole = experience[0];
 
   return (
     <section
@@ -91,24 +93,28 @@ export default function HeroSection() {
           </h1>
         </motion.div>
 
+        {/* Humanized description based on resume */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
           className="text-lg sm:text-xl lg:text-2xl mb-10 text-text-secondary leading-relaxed max-w-3xl"
         >
-          <span className="font-semibold text-accent">{title}</span> crafting
-          <span className="text-gold font-semibold"> high-performance </span>
-          web applications that make a difference.
+          <span className="font-semibold text-accent">{title}</span> building real-world web apps — healthcare platforms, full-stack products, and AI-powered automation workflows — currently at{" "}
+          <span className="font-medium text-text-primary dark:text-text-primary">
+            {currentRole.company}
+          </span>
+          {" "}
+          while using AI as a force multiplier across the entire dev lifecycle.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start"
+          className="flex flex-col sm:flex-row gap-4 items-stretch justify-center lg:justify-start w-full"
         >
-          <CvBtn />
+          <CvBtn className="w-full sm:w-auto" />
           <a href="#contact" className="btn btn-secondary w-full sm:w-auto">
             Get In Touch
             <svg
