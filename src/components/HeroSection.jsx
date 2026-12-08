@@ -1,47 +1,64 @@
 import { motion } from "framer-motion";
-import { Typewriter } from 'react-simple-typewriter';
+import { Typewriter } from "react-simple-typewriter";
 import CvBtn from "./CvBtn.jsx";
 import Hero3DCard from "./Hero3DCard.jsx";
+import { profile } from "../data/profile";
 
-const roles = ['JAGADEESH', 'a Coder', 'a Learner', 'an Explorer'];
+// Generate static particle data once at module load
+const generateParticles = () => {
+  const particles = [];
+  for (let i = 0; i < 6; i++) {
+    particles.push({
+      left: `${10 + Math.random() * 80}%`,
+      top: `${10 + Math.random() * 80}%`,
+      duration: 4 + Math.random() * 2,
+      delay: Math.random() * 2,
+    });
+  }
+  return particles;
+};
 
-const particleData = [...Array(8)].map(() => ({
-  left: Math.random() * 100,
-  top: Math.random() * 100,
-  duration: 3 + Math.random() * 2,
-  delay: Math.random() * 2,
-}));
+const particleData = generateParticles();
 
 export default function HeroSection() {
+  const { roles, title, experience } = profile;
+
+  const currentRole = experience[0];
+
   return (
     <section
       id="home"
       className="relative min-h-screen flex flex-col-reverse lg:flex-row items-center justify-center gap-12 px-4 sm:px-6 lg:px-8 pt-20 pb-16 text-center lg:text-left overflow-hidden"
     >
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 -z-20 grid-pattern opacity-50" />
+
+      {/* Arc Reactor Glow */}
+      <div className="absolute top-1/4 right-1/4 -z-10 w-96 h-96 bg-accent-primary/10 rounded-full blur-3xl animate-float" />
+
+      {/* Floating Particles */}
       <div className="absolute inset-0 -z-10">
-        {/* Floating particles */}
-        {[...Array(8)].map((_, i) => {
-          const { left, top, duration, delay } = particleData[i];
-          return (
-            <motion.div
-              key={i}
-              className="absolute w-2 h-2 bg-violet-400/30 rounded-full"
-              style={{
-                left: `${left}%`,
-                top: `${top}%`,
-              }}
-              animate={{
-                y: [0, -30, 0],
-                opacity: [0.3, 0.8, 0.3],
-              }}
-              transition={{
-                duration,
-                repeat: Infinity,
-                delay,
-              }}
-            />
-          );
-        })}
+        {particleData.map((particle, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1.5 h-1.5 bg-accent-primary/40 rounded-full"
+            style={{
+              left: particle.left,
+              top: particle.top,
+            }}
+            animate={{
+              y: [0, -20, 0],
+              opacity: [0.3, 0.7, 0.3],
+              scale: [1, 1.2, 1],
+            }}
+            transition={{
+              duration: particle.duration,
+              repeat: Infinity,
+              delay: particle.delay,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
       </div>
 
       {/* Enhanced Content */}
@@ -49,7 +66,7 @@ export default function HeroSection() {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="max-w-2xl z-10"
+        className="max-w-4xl z-10"
       >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -57,40 +74,63 @@ export default function HeroSection() {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="mb-8"
         >
-          <h1 className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-bold mb-6 leading-tight">
-            <span className="block mb-2 text-zinc-800 dark:text-zinc-200">HEY,&nbsp;I&#39;M</span>
-            <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className=" mb-6 leading-tight">
+            <span className="block mb-2 text-text-primary dark:text-text-primary">
+              HEY, I&apos;M
+            </span>
+            <span className="hero-gradient-text">
               <Typewriter
                 words={roles}
                 loop
                 cursor
                 cursorStyle="_"
-                typeSpeed={120}
-                deleteSpeed={80}
+                cursorClassName="text-accent animate-pulse"
+                typeSpeed={100}
+                deleteSpeed={60}
                 delaySpeed={2000}
               />
             </span>
           </h1>
         </motion.div>
 
+        {/* Humanized description based on resume */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="text-lg sm:text-xl lg:text-2xl mb-10 text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl"
+          className="text-lg sm:text-xl lg:text-2xl mb-10 text-text-secondary leading-relaxed max-w-3xl"
         >
-          <span className="font-semibold text-violet-600 dark:text-violet-400">MERN Stack Developer</span> and Computer Engineering Student crafting
-          <span className="text-violet-600 dark:text-violet-400 font-semibold"> fast, responsive, and modern </span>
-          web applications that make a difference.
+          <span className="font-semibold text-accent">{title}</span> building real-world web apps — healthcare platforms, full-stack products, and AI-powered automation workflows — currently at{" "}
+          <span className="font-medium text-text-primary dark:text-text-primary">
+            {currentRole.company}
+          </span>
+          {" "}
+          while using AI as a force multiplier across the entire dev lifecycle.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start"
+          className="flex flex-col sm:flex-row gap-4 items-stretch justify-center lg:justify-start w-full"
         >
-          <CvBtn />
+          <CvBtn className="w-full sm:w-auto" />
+          <a href="#contact" className="btn btn-secondary w-full sm:w-auto">
+            Get In Touch
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </a>
         </motion.div>
       </motion.div>
 

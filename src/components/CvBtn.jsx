@@ -1,48 +1,56 @@
 import { motion } from "framer-motion";
-// import { FaEye, FaDownload } from 'react-icons/fa';
-import Cv from '/JAGADEESH_CHAKALI_RESUME.pdf';
+import { profile } from "../data/profile";
+import PropTypes from "prop-types";
 
-const CvBtn = () => {
-  const handleDownload = (e) => {
-    e.preventDefault();
-    const link = document.createElement('a');
-    link.href = Cv;
-    link.download = 'JAGADEESH_CHAKALI_RESUME.pdf';
-    link.click();
-    // Optional: Add toast success
-  };
+const CvBtn = ({ className = "" }) => {
+  const { resume } = profile;
 
   const handlePreview = () => {
-    window.open(Cv, '_blank', 'noopener,noreferrer');
+    window.open(resume, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4">
-      {/* Preview Button */}
-      <motion.button
-        onClick={handlePreview}
-        className="group relative px-8 py-4 bg-gradient-to-r from-violet-600/90 to-purple-600/90 bg-[length:200%_200%] animate-shimmer text-white font-bold rounded-2xl shadow-2xl hover:shadow-3xl border border-violet-500/50 backdrop-blur-sm transition-all duration-500 hover:from-violet-700 hover:to-purple-700 hover:scale-105 hover:-translate-y-1"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        {/* <FaEye className="mr-3 w-5 h-5 group-hover:animate-pulse" /> */}
-        <span>View Resume</span>
-        {/* Shimmer overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100 transition-opacity duration-700 animate-shimmer" />
-      </motion.button>
-
-      {/* Download Button */}
-      <motion.button
-        onClick={handleDownload}
-        className="group px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl shadow-2xl hover:shadow-emerald-500/25 border border-emerald-500/50 backdrop-blur-sm transition-all duration-500 hover:scale-105 hover:-translate-y-1"
-        whileHover={{ scale: 1.05, y: -2 }}
-        whileTap={{ scale: 0.98 }}
-      >
-        {/* <FaDownload className="mr-3 w-5 h-5 group-hover:rotate-180 transition-transform duration-500" /> */}
-        Download CV
-      </motion.button>
-    </div>
+    <motion.button
+      onClick={handlePreview}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className={`btn btn-primary relative overflow-hidden ${className}`}
+    >
+      <span className="relative z-10 flex items-center gap-2">
+        <svg
+          className="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+          />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+          />
+        </svg>
+        View Resume
+      </span>
+      {/* Shimmer overlay */}
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+        initial={{ x: "-100%" }}
+        animate={{ x: "100%" }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+      />
+    </motion.button>
   );
+};
+
+CvBtn.propTypes = {
+  className: PropTypes.string,
 };
 
 export default CvBtn;
