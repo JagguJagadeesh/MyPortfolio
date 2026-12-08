@@ -1,54 +1,10 @@
-import { useContext } from "react";
 import { motion } from "framer-motion";
-import {
-  Layout,
-  Server,
-  Database,
-  Container,
-  ArrowRight,
-  Download,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import AboutImage from "../assets/aboutImg.png";
 import { profile } from "../data/profile";
-import { ModalContext } from "./ModalContext.jsx";
-
-const CORE_PILLARS = [
-  {
-    title: "React & Next.js",
-    subtitle: "Modern Frontend",
-    Icon: Layout,
-    accent: "primary",
-  },
-  {
-    title: "Node.js & Express",
-    subtitle: "Backend APIs",
-    Icon: Server,
-    accent: "gold",
-  },
-  {
-    title: "PostgreSQL & MongoDB",
-    subtitle: "Databases",
-    Icon: Database,
-    accent: "primary",
-  },
-  {
-    title: "Docker & Cloud",
-    subtitle: "Deployment",
-    Icon: Container,
-    accent: "gold",
-  },
-];
 
 export default function AboutSection() {
-  const { name, summary, resume } = profile;
-  const modalContext = useContext(ModalContext);
-
-  const handleResumeClick = (e) => {
-    if (typeof modalContext?.openResume === "function") {
-      e.preventDefault();
-      modalContext.openResume();
-    }
-  };
+  const { name, summary } = profile;
 
   return (
     <section
@@ -156,74 +112,12 @@ export default function AboutSection() {
               {summary}
             </p>
 
-            {/* 2x2 Capability Grid */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              {CORE_PILLARS.map(({ title, subtitle, Icon, accent }) => {
-                const isGold = accent === "gold";
-                const accentColor = isGold
-                  ? "var(--color-accent-secondary)"
-                  : "var(--color-accent-primary)";
-                const iconBg = isGold
-                  ? "color-mix(in srgb, var(--color-accent-secondary) 14%, transparent)"
-                  : "var(--color-accent-primary-light)";
-
-                return (
-                  <div
-                    key={title}
-                    className="flex items-center gap-3.5 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-                    style={{
-                      backgroundColor: "var(--color-surface-elevated)",
-                      border: "1px solid var(--color-border)",
-                      boxShadow: "var(--shadow-subtle)",
-                    }}
-                  >
-                    <div
-                      className="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center"
-                      style={{
-                        backgroundColor: iconBg,
-                        color: accentColor,
-                      }}
-                    >
-                      <Icon className="w-5 h-5" strokeWidth={1.8} />
-                    </div>
-                    <div className="min-w-0">
-                      <p
-                        className="font-semibold text-sm sm:text-base truncate"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {title}
-                      </p>
-                      <p
-                        className="text-xs sm:text-sm truncate"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {subtitle}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
             {/* Action Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row gap-4">
-              <a href="#contact" className="btn btn-primary w-full sm:w-auto">
-                <span>Get In Touch</span>
+              <a href="#projects" className="btn btn-primary w-full sm:w-auto">
+                <span>View My Projects</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
-
-              {resume && (
-                <a
-                  href={resume}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleResumeClick}
-                  className="btn btn-secondary w-full sm:w-auto"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download Resume</span>
-                </a>
-              )}
             </div>
           </motion.div>
         </div>
