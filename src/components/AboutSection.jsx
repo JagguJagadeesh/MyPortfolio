@@ -9,18 +9,9 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="section bg-primary relative overflow-hidden"
+      className="section relative"
       aria-labelledby="about-heading"
     >
-      {/* Ambient Background Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] rounded-full blur-3xl opacity-45"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--color-accent-primary) 16%, transparent), color-mix(in srgb, var(--color-accent-secondary) 10%, transparent) 55%, transparent 75%)",
-        }}
-      />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}

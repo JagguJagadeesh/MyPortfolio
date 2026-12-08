@@ -31,7 +31,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="section bg-surface relative overflow-hidden"
+      className="section relative overflow-hidden"
       aria-labelledby="skills-heading"
     >
       <div className="max-w-6xl mx-auto relative z-10">

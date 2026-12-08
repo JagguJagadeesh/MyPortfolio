@@ -74,9 +74,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="section bg-surface relative overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute top-0 right-0 w-full h-full max-w-[500px] max-h-[500px] bg-gradient-to-bl from-gold/5 via-transparent to-accent-primary/5 rounded-full blur-3xl" />
+    <section id="contact" className="section relative">
 
       <div className="max-w-4xl mx-auto relative">
         {/* Header */}

@@ -15,18 +15,9 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="section bg-surface relative overflow-hidden"
+      className="section relative"
       aria-labelledby="experience-heading"
     >
-      {/* Ambient Background Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -left-20 w-[520px] h-[520px] rounded-full blur-3xl opacity-45"
-        style={{
-          background:
-            "radial-gradient(circle, color-mix(in srgb, var(--color-accent-secondary) 16%, transparent), color-mix(in srgb, var(--color-accent-primary) 10%, transparent) 55%, transparent 75%)",
-        }}
-      />
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Section Header */}

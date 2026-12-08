@@ -693,7 +693,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="section bg-primary relative isolate"
+      className="section relative isolate"
       aria-labelledby="projects-heading"
     >
       <div className="max-w-5xl mx-auto">

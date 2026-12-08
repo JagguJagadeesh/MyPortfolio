@@ -15,7 +15,7 @@ export default function EducationSection() {
   return (
     <section
       id="education"
-      className="section bg-primary"
+      className="section"
       aria-labelledby="education-heading"
     >
       <div className="max-w-4xl mx-auto">
