@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { FaEnvelope } from 'react-icons/fa';
 import { SlSocialLinkedin } from 'react-icons/sl';
-import { SiLeetcode } from 'react-icons/si';
 import { FaXTwitter } from 'react-icons/fa6';
 import { FiGithub } from 'react-icons/fi';
 import { MdOutlineWidgets } from 'react-icons/md';
@@ -49,7 +48,6 @@ const Footer = () => {
                 case 'FiGithub': IconComponent = FiGithub; break;
                 case 'SlSocialLinkedin': IconComponent = SlSocialLinkedin; break;
                 case 'FaXTwitter': IconComponent = FaXTwitter; break;
-                case 'SiLeetcode': IconComponent = SiLeetcode; break;
                 case 'FaEnvelope': IconComponent = FaEnvelope; break;
                 case 'MdOutlineWidgets': IconComponent = MdOutlineWidgets; break;
                 default: IconComponent = FiGithub;

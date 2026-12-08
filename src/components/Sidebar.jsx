@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, Globe } from "lucide-react";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
-import { FaXTwitter, FaWhatsapp } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
+import { FaXTwitter } from "react-icons/fa6";
 import { profile } from "../data/profile";
 
 const ICON_MAP = {
@@ -14,13 +13,9 @@ const ICON_MAP = {
   faxtwitter: FaXTwitter,
   xtwitter: FaXTwitter,
   twitter: FaXTwitter,
-  sileetcode: SiLeetcode,
-  leetcode: SiLeetcode,
   faenvelope: Mail,
   envelope: Mail,
   mail: Mail,
-  fawhatsapp: FaWhatsapp,
-  whatsapp: FaWhatsapp,
   mdoutlinewidgets: Globe,
   globe: Globe,
 };

@@ -3,12 +3,10 @@ export const profile = {
   title: "Software Engineer",
   tagline: "Full Stack Developer & Problem Solver",
   email: "jaggujagadeesh447@gmail.com",
-  phone: "+91 7396633113",
   location: "Kurnool, Andhra Pradesh, India",
   github: "https://github.com/JagguJagadeesh",
   linkedin: "https://linkedin.com/in/jagadeesh15",
   twitter: "https://x.com/JagguJagadieesh",
-  leetcode: "https://leetcode.com/u/Jagadeesh02/",
   portfolio: "https://jagadeesh-psi-nine-26.vercel.app",
   resume: "/Chakali_Jagadeesh_Resume.pdf",
 
@@ -146,22 +144,10 @@ export const profile = {
       label: "Twitter",
     },
     {
-      name: "LeetCode",
-      icon: "SiLeetcode",
-      href: "https://leetcode.com/u/Jagadeesh02/",
-      label: "LeetCode",
-    },
-    {
       name: "Email",
       icon: "FaEnvelope",
       href: "mailto:jaggujagadeesh447@gmail.com",
       label: "Email",
-    },
-    {
-      name: "WhatsApp",
-      icon: "FaWhatsApp",
-      href: "https://wa.me/917396633113?text=Hi%20Jagadeesh%2C%20I%20came%20across%20your%20portfolio%20and%20wanted%20to%20connect.",
-      label: "WhatsApp",
     },
   ],
 };
