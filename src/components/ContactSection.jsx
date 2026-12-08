@@ -5,7 +5,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import emailjs from "@emailjs/browser";
 import { ToastContainer, toast } from "react-toastify";
 import { motion } from "framer-motion";
-import { FiSend, FiUser, FiMail, FiMessageSquare, FiClock } from "react-icons/fi";
+import {
+  FiSend,
+  FiUser,
+  FiMail,
+  FiMessageSquare,
+  FiClock,
+} from "react-icons/fi";
 import "react-toastify/dist/ReactToastify.css";
 
 const schema = z.object({
@@ -27,25 +33,27 @@ export default function ContactSection() {
     resolver: zodResolver(schema),
   });
 
-  const notifySuccess = () => toast.success("Message sent successfully!", {
-    position: "bottom-center",
-    autoClose: 3000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    className: "toast-stark toast-stark-success",
-    bodyClassName: "font-inter",
-    progressClassName: "bg-accent",
-  });
+  const notifySuccess = () =>
+    toast.success("Message sent successfully!", {
+      position: "bottom-center",
+      autoClose: 3000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      className: "toast-stark toast-stark-success",
+      bodyClassName: "font-inter",
+      progressClassName: "bg-accent",
+    });
 
-  const notifyFail = () => toast.error("Message failed. Please try again.", {
-    position: "bottom-center",
-    autoClose: 4000,
-    className: "toast-stark toast-stark-error",
-    bodyClassName: "font-inter",
-    progressClassName: "bg-error",
-  });
+  const notifyFail = () =>
+    toast.error("Message failed. Please try again.", {
+      position: "bottom-center",
+      autoClose: 4000,
+      className: "toast-stark toast-stark-error",
+      bodyClassName: "font-inter",
+      progressClassName: "bg-error",
+    });
 
   const sendEmail = async () => {
     setIsSubmitting(true);
@@ -57,7 +65,7 @@ export default function ContactSection() {
         formRef.current,
         {
           publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        }
+        },
       );
       notifySuccess();
       reset();
@@ -75,7 +83,6 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="section relative">
-
       <div className="max-w-4xl mx-auto relative">
         {/* Header */}
         <motion.div
@@ -85,7 +92,6 @@ export default function ContactSection() {
           viewport={{ once: true }}
           className="section-header"
         >
-          <span className="badge badge-gold font-mono text-xs mb-4">CONTACT.LINK</span>
           <h2 className="section-title">Get In Touch</h2>
           <div className="section-divider" />
           <p className="section-description">
@@ -123,7 +129,11 @@ export default function ContactSection() {
                 </p>
               </motion.div>
 
-              <form ref={formRef} onSubmit={handleSubmitForm} className="contact-form space-y-5">
+              <form
+                ref={formRef}
+                onSubmit={handleSubmitForm}
+                className="contact-form space-y-5"
+              >
                 {/* Name & Email Row */}
                 <div className="contact-form-row">
                   <motion.div

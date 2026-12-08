@@ -144,9 +144,6 @@ export default function App() {
         </Suspense>
       </main>
 
-      {/* Footer */}
-      <Footer />
-
       {/* Scroll to Top Button */}
       <AnimatePresence>
         {showScrollTop && (
@@ -172,6 +169,8 @@ export default function App() {
           </motion.button>
         )}
       </AnimatePresence>
+      {/* Footer */}
+      <Footer className="w-screen " />
     </div>
   );
 }
