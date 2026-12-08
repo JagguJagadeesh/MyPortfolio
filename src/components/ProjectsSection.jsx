@@ -53,6 +53,8 @@ function ScaledIframe({ url, title, active, onLoad }) {
         title={`${title || "Project"} live preview`}
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         referrerPolicy="no-referrer-when-downgrade"
+        loading="lazy"
+        tabIndex={-1}
         onLoad={onLoad}
         className="origin-top-left border-0"
         style={{
@@ -76,6 +78,14 @@ function MobilePreviewContainer({ url, title, imgSrc }) {
   const containerRef = useRef(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!url || isLoaded) return;
@@ -114,7 +124,9 @@ function MobilePreviewContainer({ url, title, imgSrc }) {
         }
       }}
       aria-label={url ? `Load live preview for ${title}` : undefined}
-      className="md:hidden relative w-full rounded-2xl overflow-hidden mb-6 select-none cursor-pointer group"
+      className={`md:hidden relative w-full rounded-2xl overflow-hidden mb-6 select-none group ${
+        url ? "cursor-pointer" : ""
+      }`}
       style={{
         backgroundColor: "var(--color-surface-elevated)",
         border: "1px solid var(--color-border)",
@@ -193,7 +205,9 @@ function MobilePreviewContainer({ url, title, imgSrc }) {
               url={url}
               title={title}
               active={isLoaded}
-              onLoad={() => setIframeLoaded(true)}
+              onLoad={() => {
+                if (mountedRef.current) setIframeLoaded(true);
+              }}
             />
           </div>
         )}
@@ -210,6 +224,15 @@ MobilePreviewContainer.propTypes = {
 
 function PopupFrameContent({ url, title, isOpen }) {
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const cleanDomain = (url || "")
     .replace(/^https?:\/\//, "")
     .replace(/\/$/, "");
@@ -287,7 +310,9 @@ function PopupFrameContent({ url, title, isOpen }) {
             url={url}
             title={`${title || "Project"} popup preview`}
             active={isOpen}
-            onLoad={() => setIframeLoaded(true)}
+            onLoad={() => {
+              if (mountedRef.current) setIframeLoaded(true);
+            }}
           />
         </div>
       </div>
@@ -357,16 +382,28 @@ function ProjectRow({ project, index, isHovered, onHoverStart, onHoverEnd }) {
   const rowRef = useRef(null);
   const [openUpward, setOpenUpward] = useState(false);
 
-  const imgSrc =
-    typeof project.imgul === "object" && project.imgul !== null
-      ? project.imgul.src
-      : project.imgul;
-  const description = project.des || project.description || "";
-  const tags = Array.isArray(project.tech)
-    ? project.tech
-    : Array.isArray(project.technologies)
-      ? project.technologies
-      : [];
+  const imgSrc = useMemo(
+    () =>
+      typeof project.imgul === "object" && project.imgul !== null
+        ? project.imgul.src
+        : project.imgul,
+    [project.imgul],
+  );
+
+  const description = useMemo(
+    () => project.des || project.description || "",
+    [project.des, project.description],
+  );
+
+  const tags = useMemo(
+    () =>
+      Array.isArray(project.tech)
+        ? project.tech
+        : Array.isArray(project.technologies)
+          ? project.technologies
+          : [],
+    [project.tech, project.technologies],
+  );
 
   const handleMouseEnter = () => {
     if (rowRef.current && typeof window !== "undefined") {
@@ -559,8 +596,8 @@ ProjectRow.propTypes = {
 };
 
 export default function ProjectsSection() {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const projects = Array.isArray(data) ? data : [];
+  const projects = useMemo(() => (Array.isArray(data) ? data : []), []);
+
   const [selectedTag, setSelectedTag] = useState("All");
   const [visibleProjects, setVisibleProjects] = useState(INITIAL_VISIBLE);
   const [hoveredKey, setHoveredKey] = useState(null);
@@ -611,6 +648,13 @@ export default function ProjectsSection() {
   if (!projects.length) return null;
 
   const handleTagSelect = (tag) => {
+    if (enterTimerRef.current) clearTimeout(enterTimerRef.current);
+    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    if (loadTimerRef.current) {
+      clearTimeout(loadTimerRef.current);
+      loadTimerRef.current = null;
+    }
+    setIsLoading(false);
     setSelectedTag(tag);
     setVisibleProjects(INITIAL_VISIBLE);
     setHoveredKey(null);
