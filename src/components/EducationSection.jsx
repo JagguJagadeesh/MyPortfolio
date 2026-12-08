@@ -15,15 +15,15 @@ export default function EducationSection() {
   return (
     <section
       id="education"
-      className="section"
+      className="section relative"
       aria-labelledby="education-heading"
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           viewport={{ once: true, amount: "some" }}
           className="section-header !mb-12"
         >
@@ -40,134 +40,119 @@ export default function EducationSection() {
           </p>
         </motion.div>
 
-        {/* Clean Editorial List */}
+        {/* Two-Column Academic Grid */}
         <div
-          className="divide-y"
+          className="grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden"
           style={{
-            borderTop: "1px solid var(--color-border)",
-            borderBottom: "1px solid var(--color-border)",
-            borderColor: "var(--color-border)",
+            border: "1px solid var(--color-border)",
+            backgroundColor: "var(--color-surface-elevated)",
           }}
         >
           {education.map((edu, index) => {
             const descriptions = Array.isArray(edu.description)
               ? edu.description
               : [];
-            const courses = Array.isArray(edu.relevantCourses)
-              ? edu.relevantCourses
-              : [];
+            const isOddLast =
+              education.length % 2 === 1 && index === education.length - 1;
 
             return (
               <motion.article
                 key={edu.id ?? `${edu.institution}-${edu.degree}-${index}`}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.45,
-                  delay: Math.min(index * 0.08, 0.25),
+                  duration: 0.4,
+                  delay: Math.min(index * 0.06, 0.25),
                   ease: "easeOut",
                 }}
                 viewport={{ once: true, amount: "some" }}
-                className="py-8 sm:py-10"
+                className={`p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200 hover:bg-[var(--color-surface)] ${
+                  isOddLast ? "md:col-span-2" : ""
+                }`}
+                style={{
+                  borderBottom: "1px solid var(--color-border)",
+                  borderRight: "1px solid var(--color-border)",
+                }}
               >
-                {/* Degree & Institution Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2.5">
-                      <FaGraduationCap
-                        className="w-4 h-4 shrink-0"
-                        style={{ color: "var(--color-accent-secondary)" }}
-                      />
-                      <h3
-                        className="text-xl sm:text-2xl font-bold"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {edu.degree}
-                      </h3>
-                    </div>
-
-                    <p
-                      className="font-semibold text-base sm:text-lg pl-6.5"
-                      style={{ color: "var(--color-accent-primary)" }}
-                    >
-                      {edu.institution}
-                    </p>
-                  </div>
-
-                  {/* Period, Location & Grade */}
-                  <div
-                    className="flex flex-wrap sm:flex-col sm:items-end gap-x-4 gap-y-1 text-xs sm:text-sm font-mono pl-6.5 sm:pl-0 shrink-0"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {edu.period && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <FaCalendarAlt
-                          className="w-3.5 h-3.5"
-                          style={{ color: "var(--color-accent-secondary)" }}
-                        />
-                        {edu.period}
-                      </span>
-                    )}
-                    {edu.location && (
-                      <span className="inline-flex items-center gap-1.5">
-                        <FaMapMarkerAlt
-                          className="w-3.5 h-3.5"
-                          style={{ color: "var(--color-accent-primary)" }}
-                        />
-                        {edu.location}
-                      </span>
-                    )}
+                <div>
+                  {/* Top Bar: Index + Grade */}
+                  <div className="flex items-center justify-between gap-2 mb-5 font-mono text-xs">
                     {edu.grade && (
                       <span
-                        className="inline-flex items-center gap-1.5 font-semibold"
-                        style={{ color: "var(--color-accent-secondary)" }}
-                      >
-                        <FaAward className="w-3.5 h-3.5" />
-                        {edu.grade}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Description */}
-                {descriptions.length > 0 && (
-                  <div className="space-y-2.5 mb-5 pl-6.5">
-                    {descriptions.map((desc, descIndex) => (
-                      <p
-                        key={descIndex}
-                        className="text-sm sm:text-base leading-relaxed"
-                        style={{ color: "var(--color-text-secondary)" }}
-                      >
-                        {desc}
-                      </p>
-                    ))}
-                  </div>
-                )}
-
-                {/* Coursework Inline List */}
-                {courses.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-2 pl-6.5 pt-1">
-                    <span
-                      className="text-xs font-mono uppercase tracking-wider mr-1"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      Coursework:
-                    </span>
-                    {courses.map((course, courseIndex) => (
-                      <span
-                        key={`${course}-${courseIndex}`}
-                        className="px-3 py-1 rounded-full text-xs font-mono"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-semibold text-[11px]"
                         style={{
-                          backgroundColor: "var(--color-surface-elevated)",
-                          color: "var(--color-text-secondary)",
+                          backgroundColor: "var(--color-surface)",
+                          color: "var(--color-accent-secondary)",
                           border: "1px solid var(--color-border)",
                         }}
                       >
-                        {course}
+                        <FaAward className="w-3 h-3 shrink-0" />
+                        <span>{edu.grade}</span>
                       </span>
-                    ))}
+                    )}
                   </div>
-                )}
+
+                  {/* Degree Title */}
+                  <h3
+                    className="text-lg sm:text-xl font-bold tracking-tight mb-2"
+                    style={{ color: "var(--color-text-primary)" }}
+                  >
+                    {edu.degree}
+                  </h3>
+
+                  {/* Institution */}
+                  <p
+                    className="inline-flex items-center gap-2 font-semibold text-sm sm:text-base mb-4"
+                    style={{ color: "var(--color-accent-secondary)" }}
+                  >
+                    <FaGraduationCap className="w-4 h-4 shrink-0" />
+                    <span>{edu.institution}</span>
+                  </p>
+
+                  {/* Coursework / Notes */}
+                  {descriptions.length > 0 && (
+                    <div className="space-y-2 mb-6">
+                      {descriptions.map((desc, descIndex) => (
+                        <p
+                          key={descIndex}
+                          className="text-sm leading-relaxed"
+                          style={{ color: "var(--color-text-secondary)" }}
+                        >
+                          {desc}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Footer Meta: Period & Location */}
+                <div
+                  className="pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs"
+                  style={{
+                    borderTop: "1px solid var(--color-border)",
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  {edu.period && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <FaCalendarAlt
+                        className="w-3 h-3 shrink-0"
+                        style={{ color: "var(--color-accent-primary)" }}
+                      />
+                      <span>{edu.period}</span>
+                    </span>
+                  )}
+
+                  {edu.location && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <FaMapMarkerAlt
+                        className="w-3 h-3 shrink-0"
+                        style={{ color: "var(--color-accent-secondary)" }}
+                      />
+                      <span>{edu.location}</span>
+                    </span>
+                  )}
+                </div>
               </motion.article>
             );
           })}
