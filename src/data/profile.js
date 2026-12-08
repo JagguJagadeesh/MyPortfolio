@@ -158,10 +158,10 @@ export const profile = {
       label: "Email",
     },
     {
-      name: "Portfolio",
-      icon: "MdOutlineWidgets",
-      href: "https://jagadeesh-psi-nine-26.vercel.app",
-      label: "Portfolio",
+      name: "WhatsApp",
+      icon: "FaWhatsApp",
+      href: "https://wa.me/917396633113?text=Hi%20Jagadeesh%2C%20I%20came%20across%20your%20portfolio%20and%20wanted%20to%20connect.",
+      label: "WhatsApp",
     },
   ],
 };
